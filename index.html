@@ -690,7 +690,7 @@ async function runChance(){
   if(S.auto){let k=12;const b=$('chClose'),u=()=>b.textContent=`OK! Next · 次へ (${k})`;u();chT=setInterval(()=>{if(--k<=0)closeChance();else u()},1000)}
   S.log.push({t:'c',name:ch.name.replace('!',''),sub:cellName(goal),cell:goal});save();renderBoard();
 }
-function closeChance(){clearInterval(chT);$('chClose').textContent='OK! Next · 次へ';$('chOv').classList.remove('show');$('stage').classList.remove('party');$('res').innerHTML='<small>Chance over! On to the next spin</small>';busy=false;$('go').disabled=false;$('go').focus();scheduleNext()}
+function closeChance(){clearInterval(chT);$('chClose').textContent='OK! Next · 次へ';$('chOv').classList.remove('show');$('stage').classList.remove('party');$('res').innerHTML='<small>Chance over! On to the next spin</small>';busy=false;$('go').disabled=false;$('go').focus();scheduleNext(AFTER_GAP)}
 
 /* ---------- draw ---------- */
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -820,7 +820,7 @@ const WORDS=[
  {en:"Tonight everyone is your rival. Even the professor. Especially the professor.",ja:"今夜は全員ライバル。先生も。いや、先生こそ。"},
  {en:"No squares open yet? Save that luck for your research.",ja:"1マスも開いてない人、その運は研究にとっておこう。"}
 ];
-const AUTO_GAP=20;let deck=[],wdeck=[],autoT=null,chT=null,tw=null;
+const AUTO_GAP=20,AFTER_GAP=10;let deck=[],wdeck=[],autoT=null,chT=null,tw=null;
 /* ---------- Mr. Date's reach check (once per game, around call 15–18) ---------- */
 const REACH_LEN=30;let reachSkip=null;
 function reachTarget(){if(!S.reachAt)S.reachAt=Math.round((15+rnd(4))*S.max/75);return S.reachAt}
@@ -860,12 +860,12 @@ function talk(f,who='chip'){                        // 英語と日本語を同�
   tw=setInterval(()=>{i++;a.textContent=f.en.slice(0,i);b.textContent=f.ja.slice(0,Math.ceil(i*f.ja.length/f.en.length));if(i>=f.en.length)clearInterval(tw)},26)}
 function hideTalk(){$('talk').classList.remove('on');clearInterval(tw)}
 function stopAuto(){clearInterval(autoT);autoT=null;$('tCd').textContent=''}
-function scheduleNext(){
+function scheduleNext(gap=AUTO_GAP){   // 割り込み（チャンス・リーチ確認）の後は短め
   stopAuto();if(busy||inIntro)return;
   if(S.drawn.length>=S.max){talk({en:"That's every number! Thanks for playing NagaiLab BINGO!",ja:"全部の番号が出ました！遊んでくれてありがとう！"});return}
   if(Math.random()<.5)talk(nextWords(),'date');else talk(nextFact());   // チップスとお言葉を同じ確率で表示
   if(!S.auto){$('tCd').textContent='Auto paused · 自動停止中';return}
-  let k=AUTO_GAP;const u=()=>$('tCd').textContent=`Next spin in ${k} · あと${k}秒`;u();
+  let k=gap;const u=()=>$('tCd').textContent=`Next spin in ${k} · あと${k}秒`;u();
   autoT=setInterval(()=>{if(dlgOpen())return;if(--k<=0){stopAuto();draw()}else u()},1000);
 }
 function setAutoBtn(){const b=$('autoBtn');b.textContent=S.auto?'⏸ Auto: ON':'▶ Auto: OFF';b.classList.toggle('off',!S.auto)}
@@ -913,9 +913,9 @@ async function draw(){
   $('res').innerHTML=`<b>${letter(n)?letter(n)+' - ':''}${n}</b>${nud?'<span class="gag">Got nudged!?</span>':''}`;
   await wait(1200);                       // 光った2桁をしばらく見せる
   await bigShow(n);
-  if(forceReach||(!S.reachDone&&S.drawn.length>=reachTarget())){forceReach=false;S.reachDone=true;save();await reachEvent()}
+  let ev=false;if(forceReach||(!S.reachDone&&S.drawn.length>=reachTarget())){forceReach=false;S.reachDone=true;save();await reachEvent();ev=true}
   busy=false;$('go').disabled=false;
-  scheduleNext();
+  scheduleNext(ev?AFTER_GAP:AUTO_GAP);
 }
 
 /* ---------- confetti ---------- */
