@@ -19,6 +19,7 @@ A big-screen BINGO caller to use with paper cards. It is a static site with no b
 | Undo last call | Z |
 | Force a Nagai Chance next (rehearsal) | Shift + C |
 | Force a nudge gag next (rehearsal) | Shift + N |
+| Force the reach check after the next call (rehearsal) | Shift + R |
 
 ⚙ Settings: number range (75 / 90 / 99), Nagai Chance rate, nudge gag rate, BGM volume and song. Called numbers and settings are saved in the browser.
 
@@ -28,6 +29,8 @@ A big-screen BINGO caller to use with paper cards. It is a static site with no b
 - The confirmed digits glow, the full number appears huge, then flies into the board on the right.
 - Nudge gag: after a cut-in, Chip pushes one reel by one step.
 - Nagai Chance: Mr. Date (a tall young dealer) interrupts the spin with a cut-in, and his roulette picks one square on the card that players may open. The chance screen is shown in English and Japanese, and Mr. Date demonstrates opening the square on a paper card. Chosen squares are recorded on the mini card on the right. In auto mode the chance screen closes by itself after 12 seconds.
+
+- Reach check: once per game, somewhere between the 15th and 18th call (random), Mr. Date takes over for about a minute, asks who is one away from BINGO, and signs off with “From here you'll get four reaches… and still no BINGO ♡”. Space or Skip ends it early.
 
 ## BGM
 

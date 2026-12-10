@@ -266,6 +266,20 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
 .mbub:empty{display:none}
 .mbub::after{content:"";position:absolute;left:14px;bottom:-14px;border:8px solid transparent;border-top:14px solid #fff}
 .mname{position:absolute;left:50%;bottom:1vh;transform:translateX(-50%);padding:.3vh 1vw;border-radius:999px;background:#1fb26a;color:#fff;font-size:clamp(12px,1.9vh,22px);border:2px solid #fff;white-space:nowrap}
+.reach{width:min(92vw,1150px);display:flex;flex-direction:column;align-items:center;gap:2vh;text-align:center}
+.rrow{display:flex;align-items:center;gap:3vw;width:100%;justify-content:center}
+.rdate{position:relative;flex:none;width:34vh;height:41vh}
+.rdate svg{width:100%;height:100%;filter:drop-shadow(0 12px 16px rgba(0,0,0,.6));animation:bob 1.1s ease-in-out infinite alternate}
+.ov.show .rdate{animation:mrin .7s cubic-bezier(.2,1.4,.4,1) both}
+.rbub{position:relative;flex:1;max-width:620px;padding:2.4vh 2vw;border-radius:22px;background:#fffdf5;color:#2a1500;text-align:left;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.rbub::before{content:"";position:absolute;left:-22px;top:50%;transform:translateY(-50%);border:14px solid transparent;border-right:24px solid #fffdf5;border-left:0}
+.rbub b{display:block;font:800 clamp(20px,4vh,52px)/1.3 "M PLUS Rounded 1c",sans-serif;font-weight:800}
+.rbub small{display:block;margin-top:.8vh;font:800 clamp(18px,3.4vh,44px)/1.35 "M PLUS Rounded 1c",sans-serif;color:#8a2a10}
+.rbub.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.rbub.love{background:#ffe3ec}.rbub.love::before{border-right-color:#ffe3ec}
+.rbar{width:min(80vw,900px);height:14px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+.rbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#1fb26a,var(--gold));transform-origin:left}
+.rfoot{display:flex;align-items:center;gap:2vw;font:800 clamp(14px,2.2vh,26px) "M PLUS Rounded 1c",sans-serif;color:var(--dim)}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:30}
 </style>
 <div class="ov" id="chOv">
@@ -283,6 +297,18 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
       <div class="otag">OPEN IT! · 開けてOK！</div>
     </div>
     <div class="mbub" id="mBub"></div><div class="mname">Mr. Date · だてくん</div></div>
+</div>
+<div class="ov" id="reachOv">
+  <div class="reach">
+    <div class="ch-title">REACH CHECK!</div>
+    <div class="ch-ja">リーチ確認タイム！</div>
+    <div class="rrow">
+      <div class="rdate"><svg viewBox="0 0 200 240"><use href="#mrDate" width="200" height="240"/></svg><div class="mname">Mr. Date · だてくん</div></div>
+      <div class="rbub" id="rBub"></div>
+    </div>
+    <div class="rbar"><i id="rBar"></i></div>
+    <div class="rfoot"><span id="rCd"></span><button class="tsec" id="rSkip">Skip · スキップ</button></div>
+  </div>
 </div>
 <div class="ov" id="cfgOv">
   <div class="dlg" id="cfgForm">
@@ -421,10 +447,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
 {
 const $=id=>document.getElementById(id);
 const KEY='casino-bingo-v1';
-let S={max:75,rate:5,nudge:15,bgmVol:40,auto:true,drawn:[],log:[]};
+let S={max:75,rate:5,nudge:15,bgmVol:40,auto:true,reachAt:0,reachDone:false,drawn:[],log:[]};
 try{const t=JSON.parse(localStorage.getItem(KEY));if(t&&Array.isArray(t.drawn))S=Object.assign(S,t)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-let busy=false,muted=false,forceChance=false,forceNudge=false;
+let busy=false,muted=false,forceChance=false,forceNudge=false,forceReach=false;
 
 /* ---------- sound ---------- */
 let ac=null;
@@ -795,6 +821,31 @@ const WORDS=[
  {en:"No squares open yet? Save that luck for your research.",ja:"1マスも開いてない人、その運は研究にとっておこう。"}
 ];
 const AUTO_GAP=20;let deck=[],wdeck=[],autoT=null,chT=null,tw=null;
+/* ---------- Mr. Date's reach check (once per game, around call 15–18) ---------- */
+const REACH_LEN=60;let reachSkip=null;
+function reachTarget(){if(!S.reachAt)S.reachAt=Math.round((15+rnd(4))*S.max/75);return S.reachAt}
+function rSay(en,ja,cls){const b=$('rBub');b.className='rbub';b.replaceChildren(...bi(en,ja).map((e,i)=>{const x=document.createElement(i?'small':'b');x.textContent=e.textContent;return x}));void b.offsetWidth;b.classList.add('pop');if(cls)b.classList.add(cls)}
+async function reachEvent(){
+  await cutIn('REACH CHECK!!','MR. DATE HAS A QUESTION!',1600,'date');
+  const ov=$('reachOv');ov.classList.add('show');fanfare();burst(120,innerWidth*.3,innerHeight*.5);
+  const lines=[[0,"Who's one away from BINGO? Raise your hand!",'リーチの人、手をあげて〜！'],
+               [16,'Come on, don\'t be shy. Hands up high!','恥ずかしがらないで！ 手は高く〜！'],
+               [32,'Ooh, quite a few of you… interesting.','おっ、けっこういるね〜。ふむふむ。'],
+               [46,'Everyone, take a good look at these people.','みなさん、この人たちの顔をよく見ておいてね。'],
+               [REACH_LEN-9,'From here you\'ll get FOUR reaches… and still no BINGO ♡','こっから4リーチするからBINGOしないよ♡','love']];
+  let li=0,t=0;const bar=$('rBar'),cd=$('rCd');
+  await new Promise(done=>{
+    reachSkip=done;
+    const step=()=>{
+      while(li<lines.length&&t>=lines[li][0]){const L=lines[li++];rSay(L[1],L[2],L[3]);if(L[3]){ding();boing();burst(160,innerWidth*.6,innerHeight*.45)}else rollTick()}
+      bar.style.transform=`scaleX(${Math.max(0,1-t/REACH_LEN)})`;cd.textContent=`Back to the game in ${REACH_LEN-t} · あと${REACH_LEN-t}秒`;
+      if(t>=REACH_LEN){done();return}
+      if(!dlgOpen())t++;reachSkip.t=setTimeout(step,1000)};
+    step();
+  });
+  clearTimeout(reachSkip&&reachSkip.t);reachSkip=null;ov.classList.remove('show');
+}
+function skipReach(){if(reachSkip){const d=reachSkip;clearTimeout(d.t);d()}}
 const dlgOpen=()=>['cfgOv','cfmOv'].some(id=>$(id).classList.contains('show'));
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 function nextWords(){if(!wdeck.length)wdeck=shuf(WORDS.map((_,i)=>i));return WORDS[wdeck.pop()]}
@@ -863,6 +914,7 @@ async function draw(){
   $('res').innerHTML=`<b>${letter(n)?letter(n)+' - ':''}${n}</b>${nud?'<span class="gag">Got nudged!?</span>':''}`;
   await wait(1200);                       // 光った2桁をしばらく見せる
   await bigShow(n);
+  if(forceReach||(!S.reachDone&&S.drawn.length>=reachTarget())){forceReach=false;S.reachDone=true;save();await reachEvent()}
   busy=false;$('go').disabled=false;
   scheduleNext();
 }
@@ -891,7 +943,7 @@ function undo(){
   if(P2&&P2.t==='n'){const s=two(P2.n);R[0].show(s[0]);R[1].show(s[1])}else{R[0].show('0');R[1].show('0')}
   $('res').innerHTML='<small>Undid the last call</small>';scheduleNext();
 }
-function reset(){S.drawn=[];S.log=[];save();R[0].show('0');R[1].show('0');renderBoard();$('res').innerHTML='<small>New game — let\'s go!</small>';if(!busy)scheduleNext()}
+function reset(){S.drawn=[];S.log=[];S.reachDone=false;S.reachAt=0;save();R[0].show('0');R[1].show('0');renderBoard();$('res').innerHTML='<small>New game — let\'s go!</small>';if(!busy)scheduleNext()}
 function toggleFs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
 function toggleSnd(){muted=!muted;$('snd').textContent=muted?'🔇 Muted':'🔊 Sound';if(muted)bgmStop();else bgmStart(true)}
 function toggleBgm(){audio();bgmOn=!bgmOn;$('bgmBtn').textContent=bgmOn?'♪ BGM':'♪ Off';if(bgmOn)bgmStart(bgmStarted);else bgmStop();
@@ -906,6 +958,7 @@ $('cfmNo').onclick=()=>$('cfmOv').classList.remove('show');
 $('cfmYes').onclick=()=>{$('cfmOv').classList.remove('show');reset()};
 const saveCfg=()=>{S.bgmVol=+$('bgmVol').value;bgmVolSet();const m=+$('maxSel').value,r=Math.max(0,Math.min(100,+$('rateIn').value||0));S.rate=r;S.nudge=Math.max(0,Math.min(100,+$('nudgeIn').value||0));if(m!==S.max){S.max=m;reset()}save();renderBoard();$('cfgOv').classList.remove('show')};
 $('cfgSave').onclick=saveCfg;
+$('rSkip').onclick=skipReach;
 $('autoBtn').onclick=toggleAuto;
 $('bgmBtn').onclick=toggleBgm;
 $('bgmVol').oninput=()=>{S.bgmVol=+$('bgmVol').value;bgmVolSet()};
@@ -917,12 +970,13 @@ addEventListener('keydown',e=>{
   if(e.target.closest&&e.target.closest('input,select'))return;
   const anyDlg=$('cfgOv').classList.contains('show')||$('cfmOv').classList.contains('show');
   if(anyDlg){if(e.key==='Escape'){$('cfgOv').classList.remove('show');$('cfmOv').classList.remove('show')}return}
-  if(e.key===' '||e.key==='Enter'){e.preventDefault();if($('chOv').classList.contains('show')){if($('chClose').style.visibility!=='hidden')closeChance()}else draw()}
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();if($('reachOv').classList.contains('show')){skipReach();return}if($('chOv').classList.contains('show')){if($('chClose').style.visibility!=='hidden')closeChance()}else draw()}
   else if(e.key==='a'||e.key==='A')toggleAuto();
   else if(e.key==='f'||e.key==='F')toggleFs();
   else if(e.key==='m'||e.key==='M')toggleSnd();
   else if(e.key==='z'||e.key==='Z')undo();
   else if((e.key==='n'||e.key==='N')&&e.shiftKey){forceNudge=true;$('res').innerHTML='<small>Next spin: nudge gag</small>'}
+  else if((e.key==='r'||e.key==='R')&&e.shiftKey){forceReach=true;$('res').innerHTML='<small>Next spin: reach check</small>'}
   else if((e.key==='c'||e.key==='C')&&e.shiftKey){forceChance=true;$('res').innerHTML='<small>Next spin: Nagai Chance</small>'}
 });
 
