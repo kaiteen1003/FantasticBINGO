@@ -140,7 +140,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
 .ball{position:relative;display:grid;place-items:center;width:4.6vh;height:4.6vh;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f1e6c8 45%,#b49a5c);box-shadow:0 3px 6px rgba(0,0,0,.6);color:#1a1207;font-family:"Alfa Slab One",serif}
 .ball b{font-size:2vh;font-weight:400}
 .mwrap{display:flex;align-items:center;gap:1vw;padding:.8vh .8vw;border-radius:12px;background:rgba(200,16,46,.18);border:1px solid rgba(200,16,46,.6)}
-.mt{flex:1;font-size:2vh;line-height:1.3;color:#ffb3c0}
+.mt{flex:1;font-size:1.65vh;line-height:1.35;color:#ffb3c0}
+.mt b{font-weight:400;font-size:1.3em;color:#fff}
+.mt small{font-size:1em;color:#ffd6a0;white-space:nowrap}
 .mini{display:grid;grid-template-columns:repeat(5,2.9vh);grid-auto-rows:2.9vh;gap:2px;padding:4px;border-radius:6px;background:#fffdf5}
 .mini div{display:grid;place-items:center;border-radius:3px;background:#efe7d1;font-family:"Alfa Slab One",serif;font-size:1.5vh;color:#3a1500}
 .mini .hd{background:var(--red);color:#fff}
@@ -162,7 +164,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
   <div class="top"><h2>Called numbers</h2><span class="cnt" id="cnt">0 / 75</span></div>
   <div class="last" id="last"><span class="hint">No numbers yet</span></div>
   <div class="recent" id="recent"></div>
-  <div class="mwrap"><div class="mt">Chance squares — you may open these<br><small>チャンスで開けていいマス</small></div><div class="mini" id="mini"></div></div>
+  <div class="mwrap"><div class="mt"><b>Bonus squares</b><br>Open these, whatever the number<br><small>番号に関係なく開けていいマス</small></div><div class="mini" id="mini"></div></div>
   <div class="board" id="board"></div>
   <div class="tools">
     <button id="undo" title="Undo (Z)">↶ Undo</button>
