@@ -822,17 +822,16 @@ const WORDS=[
 ];
 const AUTO_GAP=20;let deck=[],wdeck=[],autoT=null,chT=null,tw=null;
 /* ---------- Mr. Date's reach check (once per game, around call 15–18) ---------- */
-const REACH_LEN=60;let reachSkip=null;
+const REACH_LEN=30;let reachSkip=null;
 function reachTarget(){if(!S.reachAt)S.reachAt=Math.round((15+rnd(4))*S.max/75);return S.reachAt}
 function rSay(en,ja,cls){const b=$('rBub');b.className='rbub';b.replaceChildren(...bi(en,ja).map((e,i)=>{const x=document.createElement(i?'small':'b');x.textContent=e.textContent;return x}));void b.offsetWidth;b.classList.add('pop');if(cls)b.classList.add(cls)}
 async function reachEvent(){
   await cutIn('REACH CHECK!!','MR. DATE HAS A QUESTION!',1600,'date');
   const ov=$('reachOv');ov.classList.add('show');fanfare();burst(120,innerWidth*.3,innerHeight*.5);
+  // 前半15秒：リーチの人を聞く／後半15秒：オチ
   const lines=[[0,"Who's one away from BINGO? Raise your hand!",'リーチの人、手をあげて〜！'],
-               [16,'Come on, don\'t be shy. Hands up high!','恥ずかしがらないで！ 手は高く〜！'],
-               [32,'Ooh, quite a few of you… interesting.','おっ、けっこういるね〜。ふむふむ。'],
-               [46,'Everyone, take a good look at these people.','みなさん、この人たちの顔をよく見ておいてね。'],
-               [REACH_LEN-9,'From here you\'ll get FOUR reaches… and still no BINGO ♡','こっから4リーチするからBINGOしないよ♡','love']];
+               [8,'Ooh, quite a few of you… take a good look, everyone.','おっ、けっこういるね〜。みんな、この人たちの顔をよく見ておいてね。'],
+               [REACH_LEN/2,'From here you\'ll get FOUR reaches… and still no BINGO ♡','こっから4リーチするからBINGOしないよ♡','love']];
   let li=0,t=0;const bar=$('rBar'),cd=$('rCd');
   await new Promise(done=>{
     reachSkip=done;
