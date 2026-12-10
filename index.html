@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NagaiLab BINGO</title>
-<meta name="claude:search" content="大画面に映して使うBINGO抽選マシン。2桁の数字をスロットリールで決め、リールは減速しながらゆっくり止まる。右側に出た番号の一覧ボードを表示し、5%の確率でカードの場所を指定して開けられるチャンス演出が発生する。カジノ風の緑のフェルトと金色の電飾のデザイン。">
+<meta name="claude:search" content="A big-screen BINGO caller for paper cards. A two-digit slot machine picks each number, the reels slow down and creep to a stop, and called numbers fly into a board on the right. Runs on auto every 10 seconds while a mascot chip shares BINGO trivia, with surprise cut-ins, a nudge gag and a chance roulette. Casino look: green felt, gold marquee lights.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Dela+Gothic+One&family=Reggae+One&family=Mochiy+Pop+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Dela+Gothic+One&family=Reggae+One&family=Mochiy+Pop+One&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 夜のカジノ。派手だが読みやすく、遠くの席からも見える
    IDEA: 電飾付きのスロット筐体と、ディーラー卓のスコアボード
@@ -25,8 +25,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
 </head>
 <body>
 <style>
-.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;position:relative}
-.logo{font-family:"Alfa Slab One",serif;font-size:clamp(32px,6.4vw,120px);line-height:1;letter-spacing:.06em;color:var(--gold);text-shadow:0 0 .3em rgba(244,197,66,.7),0 .06em 0 #6b4a0e,0 .12em .3em #000}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.3vh;position:relative}
+.logo{font-family:"Alfa Slab One",serif;font-size:min(5.6vw,10vh);line-height:1;letter-spacing:.06em;color:var(--gold);text-shadow:0 0 .3em rgba(244,197,66,.7),0 .06em 0 #6b4a0e,0 .12em .3em #000}
 .logo em{font-style:normal;font-size:.62em;letter-spacing:.02em;color:#fff;text-shadow:0 0 .3em #3bf0ff,0 0 .7em rgba(59,240,255,.6),0 .06em 0 #0a5a66;margin-right:.25em;vertical-align:.12em}
 .logo span{color:#fff;text-shadow:0 0 .35em #ff4d6d,0 .06em 0 var(--red)}
 .cab{position:relative;width:min(100%,64vw);padding:3.4vh 2.6vw;border-radius:28px;background:linear-gradient(180deg,#8a0f22,#4a0612 60%,#2b030a);border:6px solid var(--gold);box-shadow:0 0 0 4px #3a2606,0 30px 60px rgba(0,0,0,.6),inset 0 0 40px rgba(0,0,0,.6)}
@@ -42,7 +42,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
 .party .bulbs i{animation:rb .5s infinite linear}
 @keyframes rb{0%{background:#ff3b5c;box-shadow:0 0 12px 4px #ff3b5c}33%{background:#3bf0ff;box-shadow:0 0 12px 4px #3bf0ff}66%{background:#ffe600;box-shadow:0 0 12px 4px #ffe600}}
 .reels{display:grid;grid-template-columns:1fr 1fr;gap:2vw}
-.win{--cell:16vh;box-sizing:content-box;position:relative;height:calc(var(--cell)*3);overflow:hidden;border-radius:16px;background:linear-gradient(180deg,#bdb6a3,#fffdf5 30%,#fff 50%,#fffdf5 70%,#bdb6a3);border:5px solid #2a1a03;box-shadow:inset 0 0 0 3px var(--gold2)}
+.win{--cell:13.5vh;box-sizing:content-box;position:relative;height:calc(var(--cell)*3);overflow:hidden;border-radius:16px;background:linear-gradient(180deg,#bdb6a3,#fffdf5 30%,#fff 50%,#fffdf5 70%,#bdb6a3);border:5px solid #2a1a03;box-shadow:inset 0 0 0 3px var(--gold2)}
 .win::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 28%,transparent 72%,rgba(0,0,0,.55))}
 .win::after{content:"";position:absolute;left:-2px;right:-2px;top:calc(var(--cell)*1);height:var(--cell);z-index:3;pointer-events:none;border-block:3px solid rgba(200,16,46,.75)}
 .strip{position:absolute;left:0;right:0;top:0;will-change:transform}
@@ -52,10 +52,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
 .cell.star{color:var(--red);font-size:calc(var(--cell)*.78)}
 .win.hit{animation:hit .5s 2}
 @keyframes hit{50%{box-shadow:inset 0 0 0 3px var(--gold2),0 0 40px 12px rgba(255,220,100,.9)}}
-.res{display:flex;align-items:center;justify-content:center;gap:1.4vw;min-height:9vh}
-.res b{font-family:"Alfa Slab One",serif;font-size:7vh;color:var(--gold);text-shadow:0 0 18px rgba(244,197,66,.6)}
+.res{display:flex;align-items:center;justify-content:center;gap:1.4vw;min-height:6.5vh}
+.res b{font-family:"Alfa Slab One",serif;font-size:6vh;color:var(--gold);text-shadow:0 0 18px rgba(244,197,66,.6)}
 .res small{font-size:2.6vh;color:var(--dim)}
-.go{font:inherit;font-size:clamp(18px,3.4vh,40px);padding:1.4vh 5vw;border-radius:999px;border:4px solid #fff3c4;cursor:pointer;color:#3a1500;background:linear-gradient(180deg,#ffe58a,#f4c542 50%,#c9901c);box-shadow:0 8px 0 #7a5410,0 14px 30px rgba(0,0,0,.5);transition:transform .08s}
+.go{font:inherit;font-size:clamp(18px,3.2vh,40px);padding:1vh 4vw;border-radius:999px;border:4px solid #fff3c4;cursor:pointer;color:#3a1500;background:linear-gradient(180deg,#ffe58a,#f4c542 50%,#c9901c);box-shadow:0 8px 0 #7a5410,0 14px 30px rgba(0,0,0,.5);transition:transform .08s}
 .go:active{transform:translateY(5px);box-shadow:0 3px 0 #7a5410}
 .go:disabled{filter:grayscale(.7) brightness(.7);cursor:default}
 .go:focus-visible{outline:4px solid #fff;outline-offset:4px}
@@ -71,6 +71,21 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
 .pusher .bub{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;padding:.5vh 1.2vh;border-radius:12px;background:#fff;color:var(--red);font-size:2.6vh;box-shadow:0 4px 10px rgba(0,0,0,.4)}
 .pusher .bub:empty{display:none}
 .res .gag{font-size:3vh;color:#ff8fa3;margin-left:1vw}
+.ctl{display:flex;align-items:center;gap:1.2vw}
+.auto{font:800 clamp(14px,2.2vh,26px) Nunito,system-ui,sans-serif;min-height:44px;padding:.9vh 1.6vw;border-radius:999px;border:2px solid var(--gold);background:rgba(0,0,0,.45);color:var(--ink);cursor:pointer}
+.auto.off{border-color:#777;color:#bbb}
+.auto:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.talk{display:flex;align-items:center;gap:1.4vw;width:min(100%,62vw);min-height:12vh;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
+.talk.on{opacity:1;transform:none}
+.tchip{flex:none;width:11vh;height:11vh;animation:bob 1.1s ease-in-out infinite alternate}
+.tchip svg{width:100%;height:100%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+@keyframes bob{to{transform:translateY(-7px) rotate(5deg)}}
+.tbub{position:relative;flex:1;min-height:9vh;padding:1.1vh 1.4vw 1.6vh;border-radius:18px;background:#fffdf5;color:#2a1500;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.tbub::before{content:"";position:absolute;left:-18px;top:50%;transform:translateY(-50%);border:12px solid transparent;border-right:20px solid #fffdf5;border-left:0}
+.tlbl{font:900 1.6vh Nunito,system-ui,sans-serif;color:var(--red);letter-spacing:.02em}
+#tText{font:800 clamp(15px,2.6vh,34px)/1.3 Nunito,system-ui,sans-serif}
+.tcd{position:absolute;right:14px;bottom:-1.5vh;padding:.35vh 1vw;border-radius:999px;background:var(--red);color:#fff;font:900 clamp(12px,1.9vh,24px) Nunito,system-ui,sans-serif;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.tcd:empty{display:none}
 .hint{font-size:13px;color:var(--dim);font-family:system-ui,sans-serif}
 </style>
 <div class="app">
@@ -83,9 +98,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
       <div class="slot r"><div class="win" id="w1"><div class="strip"></div></div><div class="pusher"><svg viewBox="0 0 120 120" aria-hidden="true"><g><circle cx="60" cy="62" r="44" fill="#5a0010"/><circle cx="60" cy="58" r="44" fill="#c8102e"/><g fill="#fff"><rect x="55" y="14" width="10" height="14" rx="2"/><rect x="55" y="88" width="10" height="14" rx="2"/><rect x="16" y="53" width="14" height="10" rx="2"/><rect x="90" y="53" width="14" height="10" rx="2"/></g><circle cx="60" cy="58" r="30" fill="#e8384f" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/><ellipse cx="50" cy="52" rx="5" ry="7" fill="#1a0006"/><ellipse cx="72" cy="52" rx="5" ry="7" fill="#1a0006"/><circle cx="52" cy="49" r="2" fill="#fff"/><circle cx="74" cy="49" r="2" fill="#fff"/><path d="M47 66q14 12 28-2" stroke="#1a0006" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="42" cy="64" rx="5" ry="3" fill="#ff8fa3" opacity=".8"/><ellipse cx="80" cy="64" rx="5" ry="3" fill="#ff8fa3" opacity=".8"/></g><g class="hand"><circle cx="104" cy="40" r="11" fill="#fff" stroke="#bbb" stroke-width="2"/><circle cx="104" cy="80" r="11" fill="#fff" stroke="#bbb" stroke-width="2"/></g></svg><span class="bub"></span></div></div>
     </div>
   </div>
-  <div class="res" id="res"><small>ボタンかスペースキーで抽選スタート</small></div>
-  <button class="go" id="go">スタート</button>
-  <div class="hint">Space / Enter：抽選　F：全画面　M：音　Z：取り消し</div>
+  <div class="res" id="res"><small>Get your cards ready!</small></div>
+  <div class="talk" id="talk"><div class="tchip" id="tChip"></div><div class="tbub"><div class="tlbl">CHIP'S BINGO TRIVIA</div><div id="tText"></div><div class="tcd" id="tCd"></div></div></div>
+  <div class="ctl"><button class="go" id="go">SPIN</button><button class="auto" id="autoBtn">⏸ Auto</button></div>
+  <div class="hint">Space: spin now · A: auto on/off · F: fullscreen · M: sound · Z: undo</div>
 </main>
 
 <style>
@@ -114,22 +130,22 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
 .board .n.new{animation:nw 1s 3}
 @keyframes nw{50%{background:#fff;box-shadow:0 0 22px 6px #fff}}
 .tools{display:flex;gap:6px;flex-wrap:wrap}
-.tools button{flex:1;white-space:nowrap;font:13px system-ui,sans-serif;min-height:36px;padding:6px 3px;border-radius:8px;border:1px solid var(--gold2);background:rgba(0,0,0,.4);color:var(--ink);cursor:pointer}
+.tools button{flex:1;white-space:nowrap;font:clamp(11px,1.6vh,14px) system-ui,sans-serif;min-height:36px;padding:6px 3px;border-radius:8px;border:1px solid var(--gold2);background:rgba(0,0,0,.4);color:var(--ink);cursor:pointer}
 .tools button:hover{background:rgba(244,197,66,.18)}
 .tools button:focus-visible{outline:2px solid var(--gold)}
 </style>
 <aside class="side">
-  <div class="top"><h2>当たった番号</h2><span class="cnt" id="cnt">0 / 75</span></div>
-  <div class="last" id="last"><span class="hint">まだありません</span></div>
+  <div class="top"><h2>Called numbers</h2><span class="cnt" id="cnt">0 / 75</span></div>
+  <div class="last" id="last"><span class="hint">No numbers yet</span></div>
   <div class="recent" id="recent"></div>
-  <div class="mwrap"><div class="mt">チャンスで開けていいマス</div><div class="mini" id="mini"></div></div>
+  <div class="mwrap"><div class="mt">Chance squares — you may open these</div><div class="mini" id="mini"></div></div>
   <div class="board" id="board"></div>
   <div class="tools">
-    <button id="undo" title="取り消し（Z）">↶ 戻す</button>
-    <button id="snd" title="効果音（M）">🔊 音</button>
+    <button id="undo" title="Undo (Z)">↶ Undo</button>
+    <button id="snd" title="Sound (M)">🔊 Sound</button>
     <button id="bgmBtn">♪ BGM</button>
-    <button id="fs">⛶ 全画面</button>
-    <button id="cfg">⚙ 設定</button>
+    <button id="fs" title="Fullscreen (F)">⛶ Full</button>
+    <button id="cfg">⚙ Settings</button>
   </div>
 </aside>
 </div>
@@ -194,35 +210,35 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
 </style>
 <div class="ov" id="chOv">
   <div class="chance">
-    <div class="ch-title" id="chTitle">チャンス！</div>
+    <div class="ch-title" id="chTitle">CHANCE!</div>
     <div class="ch-sub" id="chSub"></div>
     <div class="card" id="card"></div>
-    <button class="go ch-close" id="chClose">OK！次へ</button>
+    <button class="go ch-close" id="chClose">OK! Next</button>
   </div>
 </div>
 <div class="ov" id="cfgOv">
   <div class="dlg" id="cfgForm">
-    <h3>設定</h3>
-    <label>最大の番号 <select id="maxSel"><option value="75">1〜75</option><option value="90">1〜90</option><option value="99">1〜99</option></select></label>
-    <label>チャンス確率（%） <input id="rateIn" type="number" min="0" max="100" step="1"></label>
-    <label>ずらし演出の確率（%） <input id="nudgeIn" type="number" min="0" max="100" step="1"></label>
-    <label>BGMの音量 <input id="bgmVol" type="range" min="0" max="100" step="5"></label>
-    <label>BGMのファイル <input id="bgmFile" type="file" accept="audio/*" style="width:12em;font-size:13px"></label>
-    <p id="bgmInfo">BGMを読み込み中…</p>
-    <p>別の曲にしたいときは音楽ファイルを選んでください（このブラウザに保存されます）。<button type="button" id="bgmReset" style="min-height:32px;padding:4px 10px;margin-left:6px">標準のBGMに戻す</button></p>
-    <p>最大の番号を変えると、ゲームは最初からになります。</p>
+    <h3>Settings</h3>
+    <label>Number range <select id="maxSel"><option value="75">1–75</option><option value="90">1–90</option><option value="99">1–99</option></select></label>
+    <label>Nagai Chance rate (%) <input id="rateIn" type="number" min="0" max="100" step="1"></label>
+    <label>Nudge gag rate (%) <input id="nudgeIn" type="number" min="0" max="100" step="1"></label>
+    <label>BGM volume <input id="bgmVol" type="range" min="0" max="100" step="5"></label>
+    <label>BGM file <input id="bgmFile" type="file" accept="audio/*" style="width:12em;font-size:13px"></label>
+    <p id="bgmInfo">Loading BGM…</p>
+    <p>Pick an audio file to use a different song (it is saved in this browser).<button type="button" id="bgmReset" style="min-height:32px;padding:4px 10px;margin-left:6px">Use default BGM</button></p>
+    <p>Changing the number range restarts the game.</p>
     <div class="row">
-      <button type="button" class="dng" id="resetBtn">ゲームをリセット</button>
-      <button type="button" id="cfgCancel">閉じる</button>
-      <button type="button" class="pri" id="cfgSave">保存</button>
+      <button type="button" class="dng" id="resetBtn">Reset game</button>
+      <button type="button" id="cfgCancel">Close</button>
+      <button type="button" class="pri" id="cfgSave">Save</button>
     </div>
   </div>
 </div>
 <div class="ov" id="cfmOv">
   <div class="dlg">
-    <h3>リセットしますか？</h3>
-    <p>出た番号の記録がすべて消えます。</p>
-    <div class="row"><button id="cfmNo">やめる</button><button class="dng" id="cfmYes">リセットする</button></div>
+    <h3>Reset the game?</h3>
+    <p>All called numbers and chance squares will be cleared.</p>
+    <div class="row"><button id="cfmNo">Cancel</button><button class="dng" id="cfmYes">Reset</button></div>
   </div>
 </div>
 <div id="cut"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -260,7 +276,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
 {
 const $=id=>document.getElementById(id);
 const KEY='casino-bingo-v1';
-let S={max:75,rate:5,nudge:15,bgmVol:40,drawn:[],log:[]};
+let S={max:75,rate:5,nudge:15,bgmVol:40,auto:true,drawn:[],log:[]};
 try{const t=JSON.parse(localStorage.getItem(KEY));if(t&&Array.isArray(t.drawn))S=Object.assign(S,t)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let busy=false,muted=false,forceChance=false,forceNudge=false;
@@ -287,14 +303,14 @@ function bgmStart(skipIntro){
 }
 function bgmStop(){bgmNodes.forEach(n=>{try{n.stop()}catch(e){}});bgmNodes=[];bgmPlaying=false}
 const decode=ab=>new Promise((ok,ng)=>{try{const p=ac.decodeAudioData(ab,ok,ng);if(p&&p.catch)p.catch(ng)}catch(e){ng(e)}});
-function bgmInfo(m){const i=document.getElementById('bgmInfo');if(i)i.textContent=m||(BG.loop?'再生するBGM：'+BG.name:'BGMはまだありません')}
+function bgmInfo(m){const i=document.getElementById('bgmInfo');if(i)i.textContent=m||(BG.loop?'Now playing: '+BG.name:'No BGM yet')}
 async function loadDefault(){
   const ex=[];if(document.createElement('audio').canPlayType('audio/ogg; codecs="vorbis"'))ex.push('ogg');ex.push('mp3');
   for(const e of ex){try{
     const [i,l]=await Promise.all(['intro','loop'].map(n=>fetch(`bgm/${n}.${e}`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(decode)));
-    BG={intro:e==='mp3'?trim(i):whole(i),loop:e==='mp3'?trim(l):whole(l),name:'second dealing（イントロ→ループ）'};return true}catch(err){}}
+    BG={intro:e==='mp3'?trim(i):whole(i),loop:e==='mp3'?trim(l):whole(l),name:'second dealing (intro → loop)'};return true}catch(err){}}
   return false}
-async function useFile(blob,name){try{const b=await decode(await blob.arrayBuffer());bgmStop();BG={intro:null,loop:trim(b),name};bgmStarted=false;bgmInfo();bgmStart()}catch(e){bgmInfo('このファイルは再生できませんでした')}}
+async function useFile(blob,name){try{const b=await decode(await blob.arrayBuffer());bgmStop();BG={intro:null,loop:trim(b),name};bgmStarted=false;bgmInfo();bgmStart()}catch(e){bgmInfo('This file could not be played')}}
 function idb(){return new Promise((ok,ng)=>{try{const r=indexedDB.open('nagai-bingo',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=ng}catch(e){ng(e)}})}
 async function idbGet(){try{const d=await idb();return await new Promise(ok=>{const q=d.transaction('f').objectStore('f').get('bgm');q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}catch(e){return null}}
 async function idbPut(v){try{const d=await idb();d.transaction('f','readwrite').objectStore('f').put(v,'bgm')}catch(e){}}
@@ -324,7 +340,7 @@ function ransom(el,str,base){                // 1文字ずつ箱に入った切�
     let k;do{k=rnd(P.length)}while(k===prev);prev=k;
     const sz=(.74+Math.random()*.56).toFixed(2),r=(Math.random()*28-14).toFixed(1),y=(Math.random()*.16-.08).toFixed(2);
     return `<i style="background:${P[k][0]};color:${P[k][1]};font-family:${F[rnd(3)]},sans-serif;font-size:${sz}em;translate:0 ${y}em;rotate:${r}deg;animation-delay:${base+i*85}ms">${esc(ch)}</i>`}).join('')}
-async function cutIn(l1='ちょっと待ったァ!!',l2='その数字、ズラすぜ！',hold=1500){
+async function cutIn(l1='WAIT A SEC!!',l2='GONNA NUDGE THAT NUMBER!',hold=1500){
   bgmDuck(.35);setTimeout(()=>bgmDuck(1),hold+600);
   ransom($('rn1'),l1,180);ransom($('rn2'),l2,520);
   $('bandOut').setAttribute('points',torn(272,628,34));
@@ -353,21 +369,21 @@ class Reel{
     await wait(rf(1200,2000));
     await cutIn(undefined,undefined,3000);  // 画面を割って割り込むカットイン（3秒見せる）
     await wait(600);
-    bub.textContent='へへっ';p.className='pusher in';boing();
+    bub.textContent='Heh heh';p.className='pusher in';boing();
     await wait(1800);
     const h=this.h(),move=(from,to,dur,ease,shake)=>new Promise(ok=>{const t0=performance.now();
       const f=now=>{const s=Math.min(1,(now-t0)/dur),x=from+(to-from)*ease(s),j=shake&&s<1?Math.sin(now/28)*.025:0;
         this.strip.style.transform=`translateY(${-(D+dir*(x+j))*h}px)`;if(s<1)requestAnimationFrame(f);else ok()};requestAnimationFrame(f)});
     // ぐぬぬ…と少しだけ押し込む（ためる）
-    bub.textContent='ぐぬぬ…';p.classList.add(dir>0?'up':'down');
+    bub.textContent='Nnngh…';p.classList.add(dir>0?'up':'down');
     await move(0,.22,1600,s=>s*s*(3-2*s),true);
     await wait(400);
     // えいっ！で残りを押し切る（少し行き過ぎて戻る）
     this.strip.children[D+1].classList.remove('lit');
-    bub.textContent=dir>0?'えいっ↑':'えいっ↓';slide(dir);
+    bub.textContent=dir>0?'HUP! ↑':'HUP! ↓';slide(dir);
     await move(.22,1,1300,s=>{const c=1.7;return 1+(c+1)*Math.pow(s-1,3)+c*Math.pow(s-1,2)});
     this.show(target,arr[D+dir],arr[D+2+dir]);this.light();this.flash();ding();
-    bub.textContent='ニヤッ';p.classList.remove('up','down');
+    bub.textContent='Gotcha ;)';p.classList.remove('up','down');
     await wait(2200);p.className='pusher';bub.textContent='';
   }
   h(){const c=this.strip.firstElementChild;return c?c.getBoundingClientRect().height:this.win.clientHeight/3}
@@ -426,7 +442,7 @@ function renderBoard(flash){
   $('cnt').textContent=`${S.drawn.length} / ${S.max}`;
   const ball=e=>`<div class="ball"><b>${e.n}</b></div>`;
   const nums=S.log.filter(e=>e.t==='n'),L=nums[nums.length-1];
-  $('last').innerHTML=L?ball(L)+`<span style="font-size:3vh">${letter(L.n)?letter(L.n)+' - '+L.n:'No.'+L.n}</span>`:'<span class="hint">まだありません</span>';
+  $('last').innerHTML=L?ball(L)+`<span style="font-size:3vh">${letter(L.n)?letter(L.n)+' - '+L.n:'No.'+L.n}</span>`:'<span class="hint">No numbers yet</span>';
   $('recent').innerHTML=nums.slice(-8,-1).reverse().map(ball).join('');
   // チャンスで開けていいマス（★の数字＝何回目のチャンスか）
   const ch=S.log.filter(e=>e.t==='c'&&e.cell),lastC=S.log.length&&S.log[S.log.length-1].t==='c'?S.log[S.log.length-1]:null,mark={};
@@ -443,11 +459,11 @@ const COLS='BINGO';
 // チャンスの種類＝ルーレットの範囲。最後は必ずルーレットで「開けるマス」を1つに決める
 const ALL=[...Array(25).keys()].filter(i=>i!==12).map(i=>[Math.floor(i/5),i%5]);
 const CHANCES=[
-  {name:'ルーレットチャンス！',w:34,make:()=>({cells:ALL,area:'24マスの中から'})},
-  {name:'四隅チャンス！',w:18,make:()=>({cells:[[0,0],[0,4],[4,0],[4,4]],area:'四隅の中から'})},
-  {name:'タテ列チャンス！',w:16,make:()=>{const c=rnd(5);return{cells:[0,1,2,3,4].filter(r=>!(r===2&&c===2)).map(r=>[r,c]),area:`${COLS[c]}列の中から`}}},
-  {name:'ヨコ列チャンス！',w:16,make:()=>{const r=rnd(5);return{cells:[0,1,2,3,4].filter(c=>!(r===2&&c===2)).map(c=>[r,c]),area:`上から${r+1}段目の中から`}}},
-  {name:'ナナメチャンス！',w:16,make:()=>({cells:[0,1,3,4].flatMap(i=>[[i,i],[i,4-i]]),area:'ナナメのラインの中から'})},
+  {name:'ROULETTE CHANCE!',w:34,make:()=>({cells:ALL,area:'all 24 squares'})},
+  {name:'CORNER CHANCE!',w:18,make:()=>({cells:[[0,0],[0,4],[4,0],[4,4]],area:'the 4 corners'})},
+  {name:'COLUMN CHANCE!',w:16,make:()=>{const c=rnd(5);return{cells:[0,1,2,3,4].filter(r=>!(r===2&&c===2)).map(r=>[r,c]),area:`column ${COLS[c]}`}}},
+  {name:'ROW CHANCE!',w:16,make:()=>{const r=rnd(5);return{cells:[0,1,2,3,4].filter(c=>!(r===2&&c===2)).map(c=>[r,c]),area:`row ${r+1} from the top`}}},
+  {name:'DIAGONAL CHANCE!',w:16,make:()=>({cells:[0,1,3,4].flatMap(i=>[[i,i],[i,4-i]]),area:'the diagonals'})},
 ];
 const rnd=n=>Math.floor(Math.random()*n);
 function pickChance(){let t=CHANCES.reduce((a,c)=>a+c.w,0),x=Math.random()*t;for(const c of CHANCES){if((x-=c.w)<0)return c}return CHANCES[0]}
@@ -457,7 +473,8 @@ function drawCard(cands){
   for(let i=0;i<25;i++)h+=i===12?'<div class="free">FREE</div>':`<div class="${on.has(i)?'cand':''}"></div>`;
   $('card').innerHTML=h;
 }
-const cellName=([r,c])=>`${COLS[c]}列・上から${r+1}番目`;
+const ord=n=>n+(['th','st','nd','rd'][n]||'th');
+const cellName=([r,c])=>`${COLS[c]} column, ${ord(r+1)} from the top`;
 async function runChance(){
   const taken=new Set(S.log.filter(e=>e.t==='c'&&e.cell).map(e=>e.cell[0]*5+e.cell[1]));
   let ch,res;for(let i=0;i<40;i++){ch=pickChance();res=ch.make();res.cells=res.cells.filter(([r,c])=>!taken.has(r*5+c));if(res.cells.length)break}
@@ -466,13 +483,13 @@ async function runChance(){
   $('stage').classList.add('party');fanfare();burst(220);
   const T=$('chTitle'),sub=$('chSub');
   $('chOv').classList.add('show');$('chClose').style.visibility='hidden';
-  T.classList.add('roll');sub.textContent='どのチャンスかな…？';drawCard([]);
+  T.classList.add('roll');sub.textContent='Which chance will it be…?';drawCard([]);
   let delay=140;
   while(delay<760){T.textContent=CHANCES[rnd(CHANCES.length)].name;rollTick();await wait(delay);delay*=1.09}
   T.classList.remove('roll');T.textContent=ch.name;
   T.style.animation='none';void T.offsetWidth;T.style.animation='';
   fanfare();burst(160);
-  sub.textContent=`${res.area}ルーレットで1マス決定！`;drawCard(res.cells);
+  sub.textContent=`The roulette picks one square from ${res.area}!`;drawCard(res.cells);
   await wait(1600);
   // マスのルーレット：ランダムに光が飛び、だんだん遅くなって止まる
   let cur=-1,d=170;const n=res.cells.length,gi=res.cells.findIndex(x=>x[0]===goal[0]&&x[1]===goal[1]);
@@ -485,11 +502,12 @@ async function runChance(){
   await wait(900);
   const el=cardCell(goal);el.className='hl';el.textContent='★';ding();fanfare();
   const r=el.getBoundingClientRect();burst(140,r.left+r.width/2,r.top+r.height/2);
-  sub.textContent=`${cellName(goal)}のマスを開けてOK！`;
+  sub.textContent=`Open the square: ${cellName(goal)}!`;
   $('chClose').style.visibility='visible';$('chClose').focus();
-  S.log.push({t:'c',name:ch.name.replace('！',''),sub:cellName(goal),cell:goal});save();renderBoard();
+  if(S.auto){let k=12;const b=$('chClose'),u=()=>b.textContent=`OK! Next (${k})`;u();chT=setInterval(()=>{if(--k<=0)closeChance();else u()},1000)}
+  S.log.push({t:'c',name:ch.name.replace('!',''),sub:cellName(goal),cell:goal});save();renderBoard();
 }
-function closeChance(){$('chOv').classList.remove('show');$('stage').classList.remove('party');$('res').innerHTML='<small>チャンス終了！次の抽選へ</small>';busy=false;$('go').disabled=false;$('go').focus()}
+function closeChance(){clearInterval(chT);$('chClose').textContent='OK! Next';$('chOv').classList.remove('show');$('stage').classList.remove('party');$('res').innerHTML='<small>Chance over! On to the next spin</small>';busy=false;$('go').disabled=false;$('go').focus();scheduleNext()}
 
 /* ---------- draw ---------- */
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -518,12 +536,54 @@ async function bigShow(n){
   }
   fly.remove();renderBoard(n);pop();bgmDuck(1);
 }
+/* ---------- auto mode & Chip's trivia ---------- */
+const FACTS=[
+ "Bingo's roots go back to an Italian lottery from the 1500s called “Il Gioco del Lotto d'Italia”.",
+ "In 1929, toy salesman Edwin S. Lowe saw people playing “Beano” at a carnival. They marked their cards with dried beans!",
+ "Legend says one excited player yelled “Bingo!” instead of “Beano”, and the name stuck.",
+ "Edwin Lowe's company later sold another famous game: Yahtzee!",
+ "On a 75-ball card, B holds 1–15, I 16–30, N 31–45, G 46–60 and O 61–75.",
+ "There are about 552 septillion different 75-ball cards. That's 552 followed by 24 zeros!",
+ "The N column has only four numbers, because the middle square is FREE.",
+ "Thanks to the FREE square, a line through the middle needs just 4 numbers.",
+ "To cover a whole 75-ball card, a “blackout”, all 24 of its numbers have to be called.",
+ "In the UK, 90-ball bingo is king. Its tickets have 3 rows and 9 columns.",
+ "UK callers love rhyming nicknames: 11 is “legs eleven”, 22 is “two little ducks” and 88 is “two fat ladies”.",
+ "In British bingo halls, number 1 is “Kelly's eye” and 90 is “top of the shop”.",
+ "Those chunky ink pens for marking bingo cards are called daubers.",
+ "Bingo became a favourite way for American churches to raise money in the 1930s.",
+ "Bingo halls boomed in Britain after the Betting and Gaming Act of 1960.",
+ "Bingo is a classic at Japanese year-end parties and wedding receptions. Prizes included!",
+ "It's said Lowe asked Columbia math professor Carl Leffler to design thousands of different cards.",
+ "It's said that in the 1800s, German teachers used bingo-style games for spelling and times tables.",
+ "People now shout “Bingo!” for any right answer. It means “I've got it!”",
+ "This machine only picks numbers that haven't been called yet, so every call is brand new.",
+ "Nagai Chance shows up on about {rate}% of spins. Keep your eyes peeled!",
+ "Psst… sometimes I sneak in and nudge a reel at the very last second. Heh heh.",
+ "Shout “BINGO!” loud and clear. Nobody can hear a quiet bingo!",
+];
+const AUTO_GAP=10;let deck=[],autoT=null,chT=null,tw=null;
+const dlgOpen=()=>['cfgOv','cfmOv'].some(id=>$(id).classList.contains('show'));
+function nextFact(){if(!deck.length){deck=FACTS.map((_,i)=>i);for(let i=deck.length-1;i>0;i--){const j=rnd(i+1);[deck[i],deck[j]]=[deck[j],deck[i]]}}return FACTS[deck.pop()].replace('{rate}',S.rate)}
+function talk(txt){const t=$('tText');$('talk').classList.add('on');clearInterval(tw);let i=0;t.textContent='';tw=setInterval(()=>{t.textContent=txt.slice(0,++i);if(i>=txt.length)clearInterval(tw)},26)}
+function hideTalk(){$('talk').classList.remove('on');clearInterval(tw)}
+function stopAuto(){clearInterval(autoT);autoT=null;$('tCd').textContent=''}
+function scheduleNext(){
+  stopAuto();if(busy)return;
+  if(S.drawn.length>=S.max){talk("That's every number! Thanks for playing NagaiLab BINGO!");return}
+  talk(nextFact());
+  if(!S.auto){$('tCd').textContent='Auto paused · press SPIN';return}
+  let k=AUTO_GAP;const u=()=>$('tCd').textContent=`Next spin in ${k}`;u();
+  autoT=setInterval(()=>{if(dlgOpen())return;if(--k<=0){stopAuto();draw()}else u()},1000);
+}
+function setAutoBtn(){const b=$('autoBtn');b.textContent=S.auto?'⏸ Auto: ON':'▶ Auto: OFF';b.classList.toggle('off',!S.auto)}
+function toggleAuto(){S.auto=!S.auto;save();setAutoBtn();if(!busy&&!$('chOv').classList.contains('show'))scheduleNext()}
 async function draw(){
-  if(busy)return;audio();
+  if(busy)return;audio();stopAuto();hideTalk();
   const left=[];for(let n=1;n<=S.max;n++)if(!S.drawn.includes(n))left.push(n);
-  if(!left.length){$('res').innerHTML='<small>すべての番号が出ました！</small>';return}
+  if(!left.length){$('res').innerHTML='<small>Every number has been called!</small>';scheduleNext();return}
   busy=true;$('go').disabled=true;$('stage').classList.add('spinning');
-  $('res').innerHTML='<small>回転中…</small>';
+  $('res').innerHTML='<small>Spinning…</small>';
   const opened=S.log.filter(e=>e.t==='c'&&e.cell).length;
   const chance=opened<24&&(forceChance||Math.random()*100<S.rate);forceChance=false;   // 24マス全部開いたらチャンスは出ない
   const n=left[rnd(left.length)],s=two(n);
@@ -545,9 +605,9 @@ async function draw(){
   if(chance){                               // 回転中に「Nagaiチャンス!!」が割り込む
     const ps=[R[0].spin(a,P0,null),R[1].spin(b,P1,null)];
     await wait(rf(3000,6000));                 // 3〜6秒回ってから割り込む
-    const ci=cutIn('Nagaiチャンス!!','マスを開けるチャンスだ！',1900);
+    const ci=cutIn('NAGAI CHANCE!!','TIME TO OPEN A SQUARE!',1900);
     await wait(250);R.forEach(r=>r.cancel=true);
-    await Promise.all(ps);$('stage').classList.remove('spinning');$('res').innerHTML='<small>Nagaiチャンス！</small>';
+    await Promise.all(ps);$('stage').classList.remove('spinning');$('res').innerHTML='<small>Nagai Chance!</small>';
     await ci;await wait(300);return runChance();
   }
   await Promise.all([R[0].spin(a,P0,nud&&nud.which===0?nud:null),R[1].spin(b,P1,nud&&nud.which===1?nud:null)]);
@@ -558,10 +618,11 @@ async function draw(){
     const r=R[nud.which];await r.pend();r.pend=null;
   }
   S.drawn.push(n);S.log.push({t:'n',n});save();
-  $('res').innerHTML=`<b>${letter(n)?letter(n)+' - ':''}${n}</b>${nud?'<span class="gag">ずらされた！？</span>':''}`;
+  $('res').innerHTML=`<b>${letter(n)?letter(n)+' - ':''}${n}</b>${nud?'<span class="gag">Got nudged!?</span>':''}`;
   await wait(1200);                       // 光った2桁をしばらく見せる
   await bigShow(n);
   busy=false;$('go').disabled=false;
+  scheduleNext();
 }
 
 /* ---------- confetti ---------- */
@@ -586,13 +647,13 @@ function undo(){
   save();renderBoard();
   const P2=S.log[S.log.length-1];
   if(P2&&P2.t==='n'){const s=two(P2.n);R[0].show(s[0]);R[1].show(s[1])}else{R[0].show('0');R[1].show('0')}
-  $('res').innerHTML='<small>1つ前に戻しました</small>';
+  $('res').innerHTML='<small>Undid the last call</small>';scheduleNext();
 }
-function reset(){S.drawn=[];S.log=[];save();R[0].show('0');R[1].show('0');renderBoard();$('res').innerHTML='<small>新しいゲームを始めましょう</small>'}
+function reset(){S.drawn=[];S.log=[];save();R[0].show('0');R[1].show('0');renderBoard();$('res').innerHTML='<small>New game — let\'s go!</small>';if(!busy)scheduleNext()}
 function toggleFs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
-function toggleSnd(){muted=!muted;$('snd').textContent=muted?'🔇 消音':'🔊 音';if(muted)bgmStop();else bgmStart(true)}
-function toggleBgm(){audio();bgmOn=!bgmOn;$('bgmBtn').textContent=bgmOn?'♪ BGM':'♪ 停止中';if(bgmOn)bgmStart(bgmStarted);else bgmStop();
-  if(bgmOn&&!BG.loop)$('res').innerHTML='<small>⚙設定でBGMのファイルを選んでください</small>'}
+function toggleSnd(){muted=!muted;$('snd').textContent=muted?'🔇 Muted':'🔊 Sound';if(muted)bgmStop();else bgmStart(true)}
+function toggleBgm(){audio();bgmOn=!bgmOn;$('bgmBtn').textContent=bgmOn?'♪ BGM':'♪ Off';if(bgmOn)bgmStart(bgmStarted);else bgmStop();
+  if(bgmOn&&!BG.loop)$('res').innerHTML='<small>Pick a BGM file in ⚙ Settings</small>'}
 function openCfg(){$('maxSel').value=S.max;$('rateIn').value=S.rate;$('nudgeIn').value=S.nudge;$('bgmVol').value=S.bgmVol;$('cfgOv').classList.add('show')}
 $('go').onclick=draw;
 $('chClose').onclick=closeChance;
@@ -603,6 +664,7 @@ $('cfmNo').onclick=()=>$('cfmOv').classList.remove('show');
 $('cfmYes').onclick=()=>{$('cfmOv').classList.remove('show');reset()};
 const saveCfg=()=>{S.bgmVol=+$('bgmVol').value;bgmVolSet();const m=+$('maxSel').value,r=Math.max(0,Math.min(100,+$('rateIn').value||0));S.rate=r;S.nudge=Math.max(0,Math.min(100,+$('nudgeIn').value||0));if(m!==S.max){S.max=m;reset()}save();renderBoard();$('cfgOv').classList.remove('show')};
 $('cfgSave').onclick=saveCfg;
+$('autoBtn').onclick=toggleAuto;
 $('bgmBtn').onclick=toggleBgm;
 $('bgmVol').oninput=()=>{S.bgmVol=+$('bgmVol').value;bgmVolSet()};
 $('bgmFile').onchange=e=>{const f=e.target.files[0];if(!f)return;audio();bgmOn=true;$('bgmBtn').textContent='♪ BGM';useFile(f,f.name);idbPut({blob:f,name:f.name})};
@@ -613,17 +675,24 @@ addEventListener('keydown',e=>{
   const anyDlg=$('cfgOv').classList.contains('show')||$('cfmOv').classList.contains('show');
   if(anyDlg){if(e.key==='Escape'){$('cfgOv').classList.remove('show');$('cfmOv').classList.remove('show')}return}
   if(e.key===' '||e.key==='Enter'){e.preventDefault();if($('chOv').classList.contains('show')){if($('chClose').style.visibility!=='hidden')closeChance()}else draw()}
+  else if(e.key==='a'||e.key==='A')toggleAuto();
   else if(e.key==='f'||e.key==='F')toggleFs();
   else if(e.key==='m'||e.key==='M')toggleSnd();
   else if(e.key==='z'||e.key==='Z')undo();
-  else if((e.key==='n'||e.key==='N')&&e.shiftKey){forceNudge=true;$('res').innerHTML='<small>次はずらし演出確定</small>'}
-  else if((e.key==='c'||e.key==='C')&&e.shiftKey){forceChance=true;$('res').innerHTML='<small>次はチャンス確定</small>'}
+  else if((e.key==='n'||e.key==='N')&&e.shiftKey){forceNudge=true;$('res').innerHTML='<small>Next spin: nudge gag</small>'}
+  else if((e.key==='c'||e.key==='C')&&e.shiftKey){forceChance=true;$('res').innerHTML='<small>Next spin: Nagai Chance</small>'}
 });
 
 /* ---------- init ---------- */
 const lastN=[...S.log].reverse().find(e=>e.t==='n');
 if(lastN){const s=two(lastN.n);R[0].show(s[0]);R[1].show(s[1])}else{R[0].show('0');R[1].show('0')}
 renderBoard();
+$('tChip').innerHTML=document.querySelector('.pusher svg').outerHTML;
+setAutoBtn();
+const unlock=()=>{audio();const r=$('res');if(r.dataset.lock){delete r.dataset.lock;r.innerHTML='<small>Get your cards ready!</small>'}};
+addEventListener('pointerdown',unlock);addEventListener('keydown',unlock);
+if(!ac||ac.state!=='running'){const r=$('res');r.dataset.lock=1;r.innerHTML='<small>🔈 Click anywhere to turn on the sound</small>'}
+scheduleNext();
 }
 </script>
 </body>
