@@ -486,6 +486,10 @@ function idb(){return new Promise((ok,ng)=>{try{const r=indexedDB.open('nagai-bi
 async function idbGet(){try{const d=await idb();return await new Promise(ok=>{const q=d.transaction('f').objectStore('f').get('bgm');q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}catch(e){return null}}
 async function idbPut(v){try{const d=await idb();d.transaction('f','readwrite').objectStore('f').put(v,'bgm')}catch(e){}}
 ensureAc();
+/* ---------- 効果音ファイル（歓声・拍手） ---------- */
+const SFX={};
+['cheer','applause'].forEach(n=>fetch(`sfx/${n}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(decode).then(b=>SFX[n]=b).catch(()=>{}));
+function sfx(n,vol=.8){if(muted||!ac||!SFX[n])return;const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=vol;s.buffer=SFX[n];s.connect(g).connect(ac.destination);s.start()}
 idbGet().then(v=>v&&v.blob?useFile(v.blob,v.name):loadDefault().then(()=>{bgmInfo();bgmStart()}));
 const audio=()=>{ensureAc();if(ac&&ac.state==='suspended')ac.resume().catch(()=>{});bgmStart(bgmStarted);return ac};
 function tone(f,d,type='square',vol=.06,when=0){if(muted||!ac)return;const t=ac.currentTime+when,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}
@@ -683,7 +687,7 @@ async function runChance(){
     if(d>=1000)break;await wait(d);d*=1.08;
   }
   await wait(900);
-  const el=cardCell(goal);el.className='hl';el.textContent='★';ding();fanfare();
+  const el=cardCell(goal);el.className='hl';el.textContent='★';ding();fanfare();sfx('applause',.8);
   const r=el.getBoundingClientRect();burst(140,r.left+r.width/2,r.top+r.height/2);
   setBi('chSub',`Open the square: ${cellName(goal)}!`,`${cellNameJa(goal)}のマスを開けてOK！`);setBi('mBub','Open it like this!','こうやって開けてね！');showOpen(goal);
   $('chClose').style.visibility='visible';$('chClose').focus();
@@ -699,7 +703,7 @@ async function bigShow(n){
   const el=$('big'),st=$('stage').getBoundingClientRect();
   el.innerHTML=(letter(n)?`<small>${letter(n)}</small>`:'')+`<b>${n}</b>`;
   el.style.left=(st.left+st.width/2)+'px';el.style.top=(st.top+st.height/2)+'px';el.className='show';$('dim').classList.add('on');
-  fanfare();burst(120,st.left+st.width/2,st.top+st.height/2);
+  fanfare();sfx('applause',.55);burst(120,st.left+st.width/2,st.top+st.height/2);
   await el.animate([{transform:'translate(-50%,-50%) scale(.1)',opacity:0},{transform:'translate(-50%,-50%) scale(1.15)',opacity:1,offset:.65},{transform:'translate(-50%,-50%) scale(1)',opacity:1}],{duration:800,easing:'ease-out',fill:'forwards'}).finished;
   await wait(1800);                       // どでかく見せる時間
   const num=el.querySelector('b'),b=num.getBoundingClientRect(),cell=document.querySelector(`#board .n[data-n="${n}"]`);
@@ -750,7 +754,7 @@ function showTut(i){
   $('tutBack').disabled=tutI===0;
   $('tutNext').textContent=tutI===TUT.length-1?"Let's play! · はじめる":'Next · 次へ ▶';
   $('tutDots').innerHTML=TUT.map((_,k)=>`<i class="${k===tutI?'on':''}"></i>`).join('');
-  rollTick();if(tutI===TUT.length-1){fanfare();burst(120,innerWidth/2,innerHeight*.35)}
+  rollTick();if(tutI===TUT.length-1){fanfare();sfx('applause',.7);burst(120,innerWidth/2,innerHeight*.35)}
   $('tutNext').focus();
 }
 function endIntro(){if(!inIntro)return;inIntro=false;const it=$('intro');it.classList.add('hide');setTimeout(()=>it.style.display='none',650);ding();setTimeout(scheduleNext,700)}
@@ -839,7 +843,7 @@ async function reachEvent(){
   await new Promise(done=>{
     reachSkip=done;
     const step=()=>{
-      while(li<lines.length&&t>=lines[li][0]){const L=lines[li++];rSay(L[1],L[2],L[3]);if(L[3]){ding();boing();burst(160,innerWidth*.6,innerHeight*.45)}else rollTick()}
+      while(li<lines.length&&t>=lines[li][0]){const L=lines[li++];rSay(L[1],L[2],L[3]);if(L[3]){ding();boing();sfx('cheer',.8);burst(160,innerWidth*.6,innerHeight*.45)}else rollTick()}
       bar.style.transform=`scaleX(${Math.max(0,1-t/REACH_LEN)})`;cd.textContent=`Back to the game in ${REACH_LEN-t} · あと${REACH_LEN-t}秒`;
       if(t>=REACH_LEN){done();return}
       if(!dlgOpen())t++;reachSkip.t=setTimeout(step,1000)};
@@ -900,7 +904,7 @@ async function draw(){
   if(chance){                               // 回転中に「Nagaiチャンス!!」が割り込む
     const ps=[R[0].spin(a,P0,null),R[1].spin(b,P1,null)];
     await wait(rf(3000,6000));                 // 3〜6秒回ってから割り込む
-    const ci=cutIn('NAGAI CHANCE!!','MR. DATE: OPEN A SQUARE!',1900,'date');
+    const ci=cutIn('NAGAI CHANCE!!','MR. DATE: OPEN A SQUARE!',1900,'date');sfx('cheer',.8);
     await wait(250);R.forEach(r=>r.cancel=true);
     await Promise.all(ps);$('stage').classList.remove('spinning');$('res').innerHTML='<small>Nagai Chance!</small>';
     await ci;await wait(300);return runChance();

@@ -35,3 +35,5 @@ A big-screen BINGO caller to use with paper cards. It is a static site with no b
 ## BGM
 
 `bgm/intro.*` plays once, then `bgm/loop.*` loops seamlessly (ogg first, mp3 as a fallback). Opening `index.html` straight from disk blocks the BGM files, so serve it from a web server.
+
+Sound effects in `sfx/`: `cheer.mp3` (stadium cheer) plays on the Nagai Chance cut-in and the reach-check punchline; `applause.mp3` (cheers and applause) plays when a number is shown big, when a chance square is decided and at the end of the tutorial.
