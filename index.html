@@ -282,7 +282,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
       <div class="pcard" id="pcard"></div>
       <div class="otag">OPEN IT! · 開けてOK！</div>
     </div>
-    <div class="mbub" id="mBub"></div><div class="mname">Mr. Date</div></div>
+    <div class="mbub" id="mBub"></div><div class="mname">Mr. Date · 伊達くん</div></div>
 </div>
 <div class="ov" id="cfgOv">
   <div class="dlg" id="cfgForm">
@@ -348,14 +348,20 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
 #intro{position:fixed;inset:0;z-index:40;background:radial-gradient(ellipse at 50% 40%,#14603c 0%,var(--felt) 45%,var(--felt2) 100%);display:grid;place-items:center;overflow:hidden}
 #intro.hide{animation:ifade .6s forwards}
 @keyframes ifade{to{opacity:0;visibility:hidden}}
-.scr{display:none;flex-direction:column;align-items:center;gap:3vh;text-align:center;padding:4vh 4vw;width:100%}
+.scr{display:none;flex-direction:column;align-items:center;gap:2.4vh;text-align:center;padding:4vh 4vw;width:100%}
 .scr.on{display:flex;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
 .tlogo{font-family:"Alfa Slab One",serif;font-size:min(11vw,20vh);line-height:1;color:var(--gold);text-shadow:0 0 .3em rgba(244,197,66,.7),0 .06em 0 #6b4a0e,0 .12em .3em #000}
 .tlogo span{color:#fff;text-shadow:0 0 .35em #ff4d6d,0 .06em 0 var(--red)}
 .tlogo em{display:block;font-style:normal;font-size:.42em;color:#fff;text-shadow:0 0 .3em #3bf0ff,0 0 .7em rgba(59,240,255,.6),0 .06em 0 #0a5a66}
 .tbulbs{display:flex;gap:2.2vw}.tbulbs i{width:16px;height:16px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 12px 4px rgba(255,210,90,.85);animation:bl 1s infinite steps(1)}
 .tbulbs i:nth-child(odd){animation-delay:.5s}
-.tchip2{width:20vh;height:20vh;animation:bob 1s ease-in-out infinite alternate}.tchip2 svg{width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
+.tcast{display:flex;align-items:flex-end;gap:5vw}
+.tfig{margin:0;display:flex;flex-direction:column;align-items:center;gap:1vh}
+.tchip2{width:18vh;height:18vh;animation:bob 1s ease-in-out infinite alternate}
+.tdate{width:22vh;height:26vh;animation:bob 1.2s .3s ease-in-out infinite alternate}.tdate svg{width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
+.tname{display:flex;flex-direction:column;align-items:center;padding:.5vh 1.4vw;border-radius:999px;border:3px solid #fff;color:#fff;font:clamp(14px,2.4vh,30px)/1.15 "Dela Gothic One",sans-serif;box-shadow:0 6px 12px rgba(0,0,0,.45)}
+.tname small{font:800 clamp(12px,1.8vh,22px)/1.2 "M PLUS Rounded 1c",sans-serif}
+.chipN{background:var(--red)}.dateN{background:#1fb26a}.tchip2 svg{width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
 .tbtns{display:flex;gap:1.5vw;flex-wrap:wrap;justify-content:center}
 .blink{font-size:clamp(14px,2.2vh,26px);color:var(--dim);animation:bk 1.2s infinite}
 @keyframes bk{50%{opacity:.25}}
@@ -389,7 +395,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
   <section class="scr on" id="scrTitle">
     <div class="tbulbs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="tlogo"><em>NagaiLab</em>BIN<span>GO</span></div>
-    <div class="tchip2" id="tChip2"></div>
+    <div class="tcast">
+      <figure class="tfig"><div class="tchip2" id="tChip2"></div><figcaption class="tname chipN">Chip<small>チップ君</small></figcaption></figure>
+      <figure class="tfig"><div class="tdate"><svg viewBox="0 0 200 240"><use href="#mrDate" width="200" height="240"/></svg></div><figcaption class="tname dateN">Mr. Date<small>伊達くん</small></figcaption></figure>
+    </div>
     <div class="tbtns"><button class="go" id="tStart">START · スタート</button><button class="tsec" id="tNew" hidden>New game · はじめから</button></div>
     <div class="blink" id="tHint">Click START or press Space · STARTを押すかスペースキーで開始</div>
     <div class="tbulbs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
