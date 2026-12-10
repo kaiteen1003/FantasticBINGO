@@ -830,7 +830,9 @@ async function reachEvent(){
   const ov=$('reachOv');ov.classList.add('show');fanfare();burst(120,innerWidth*.3,innerHeight*.5);
   // 前半15秒：リーチの人を聞く／後半15秒：オチ
   const lines=[[0,"Who's one away from BINGO? Raise your hand!",'リーチの人、手をあげて〜！'],
-               [8,'Ooh, quite a few of you… take a good look, everyone.','おっ、けっこういるね〜。みんな、この人たちの顔をよく見ておいてね。'],
+               [4,'Come on, don\'t be shy. Hands up high!','恥ずかしがらないで！ 手は高く〜！'],
+               [8,'Ooh, quite a few of you… interesting.','おっ、けっこういるね〜。ふむふむ。'],
+               [11,'Everyone, take a good look at these people.','みなさん、この人たちの顔をよく見ておいてね。'],
                [REACH_LEN/2,'From here you\'ll get FOUR reaches… and still no BINGO ♡','こっから4リーチするからBINGOしないよ♡','love']];
   let li=0,t=0;const bar=$('rBar'),cd=$('rCd');
   await new Promise(done=>{
