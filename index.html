@@ -24,6 +24,29 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mrDate" viewBox="0 0 200 240">
+  <!-- Mr. Date: tall young Japanese man, black hair, casino dealer outfit (original design) -->
+  <path d="M34 240 Q36 196 74 186 L126 186 Q164 196 166 240Z" fill="#c8102e" stroke="#2a1608" stroke-width="4"/>
+  <path d="M80 186 L100 232 L120 186Z" fill="#fff" stroke="#2a1608" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M88 132 L88 190 L112 190 L112 132Z" fill="#efc6a0"/>
+  <path d="M88 160 Q100 168 112 160" stroke="#d9a982" stroke-width="3" fill="none"/>
+  <path d="M84 194 L100 203 L84 212Z M116 194 L100 203 L116 212Z" fill="#111" stroke="#111" stroke-width="2" stroke-linejoin="round"/><circle cx="100" cy="203" r="5" fill="#111"/>
+  <circle cx="100" cy="222" r="2.6" fill="#2a1608"/>
+  <ellipse cx="57" cy="92" rx="8" ry="12" fill="#f6d3b3" stroke="#2a1608" stroke-width="3.5"/>
+  <ellipse cx="143" cy="92" rx="8" ry="12" fill="#f6d3b3" stroke="#2a1608" stroke-width="3.5"/>
+  <path d="M58 70 Q58 26 100 24 Q142 26 142 70 L142 98 Q140 132 100 146 Q60 132 58 98Z" fill="#f6d3b3" stroke="#2a1608" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M54 84 Q46 30 92 16 Q120 10 140 24 Q156 36 150 80 Q146 62 138 54 Q130 66 112 70 Q118 58 116 50 Q96 66 70 66 Q76 58 78 50 Q62 60 58 86Z" fill="#141414" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M84 30 Q104 22 124 32" stroke="#4a4a4a" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M68 82 Q80 76 92 81" stroke="#141414" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M132 82 Q120 76 108 81" stroke="#141414" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M68 96 Q80 86 92 96 Q80 102 68 96Z" fill="#fff" stroke="#2a1608" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M108 96 Q120 86 132 96 Q120 102 108 96Z" fill="#fff" stroke="#2a1608" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="81" cy="95" r="5.5" fill="#2a1a10"/><circle cx="121" cy="95" r="5.5" fill="#2a1a10"/>
+  <circle cx="79" cy="93" r="1.8" fill="#fff"/><circle cx="119" cy="93" r="1.8" fill="#fff"/>
+  <path d="M100 100 Q97 112 103 114" stroke="#c48d66" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M84 122 Q100 134 116 122 Q100 128 84 122Z" fill="#7a1020" stroke="#2a1608" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="70" cy="112" rx="6" ry="3" fill="#ff9aa8" opacity=".6"/><ellipse cx="130" cy="112" rx="6" ry="3" fill="#ff9aa8" opacity=".6"/>
+  <path d="M172 34 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4z" fill="#ffe600" stroke="#2a1608" stroke-width="2"/>
+</symbol></svg>
 <style>
 .stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.3vh;position:relative}
 .logo{font-family:"Alfa Slab One",serif;font-size:min(5.6vw,10vh);line-height:1;letter-spacing:.06em;color:var(--gold);text-shadow:0 0 .3em rgba(244,197,66,.7),0 .06em 0 #6b4a0e,0 .12em .3em #000}
@@ -75,15 +98,16 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
 .auto{font:clamp(14px,2.2vh,26px) "Dela Gothic One",system-ui,sans-serif;min-height:44px;padding:.9vh 1.6vw;border-radius:999px;border:2px solid var(--gold);background:rgba(0,0,0,.45);color:var(--ink);cursor:pointer}
 .auto.off{border-color:#777;color:#bbb}
 .auto:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.talk{display:flex;align-items:center;gap:1.4vw;width:min(100%,62vw);min-height:12vh;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
+.talk{display:flex;align-items:center;gap:1.4vw;width:min(100%,64vw);min-height:13vh;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
 .talk.on{opacity:1;transform:none}
-.tchip{flex:none;width:11vh;height:11vh;animation:bob 1.1s ease-in-out infinite alternate}
+.tchip{flex:none;width:10vh;height:10vh;animation:bob 1.1s ease-in-out infinite alternate}
 .tchip svg{width:100%;height:100%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
 @keyframes bob{to{transform:translateY(-7px) rotate(5deg)}}
 .tbub{position:relative;flex:1;min-height:9vh;padding:1.1vh 1.4vw 1.6vh;border-radius:18px;background:#fffdf5;color:#2a1500;box-shadow:0 8px 20px rgba(0,0,0,.45)}
 .tbub::before{content:"";position:absolute;left:-18px;top:50%;transform:translateY(-50%);border:12px solid transparent;border-right:20px solid #fffdf5;border-left:0}
 .tlbl{font:1.6vh "Dela Gothic One",system-ui,sans-serif;color:var(--red);letter-spacing:.02em}
-#tText{font:clamp(15px,2.5vh,32px)/1.35 "Dela Gothic One",system-ui,sans-serif}
+#tEn{font:clamp(14px,2.2vh,30px)/1.3 "Dela Gothic One",system-ui,sans-serif}
+#tJa{margin-top:.4vh;font:clamp(13px,2vh,27px)/1.35 "Dela Gothic One",system-ui,sans-serif;color:#7a2a10}
 .tcd{position:absolute;right:14px;bottom:-1.5vh;padding:.35vh 1vw;border-radius:999px;background:var(--red);color:#fff;font:clamp(12px,1.9vh,24px) "Dela Gothic One",system-ui,sans-serif;box-shadow:0 3px 8px rgba(0,0,0,.4)}
 .tcd:empty{display:none}
 .hint{font-size:13px;color:var(--dim);font-family:system-ui,sans-serif}
@@ -99,7 +123,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
     </div>
   </div>
   <div class="res" id="res"><small>Get your cards ready!</small></div>
-  <div class="talk" id="talk"><div class="tchip" id="tChip"></div><div class="tbub"><div class="tlbl">CHIP'S BINGO TRIVIA</div><div id="tText"></div><div class="tcd" id="tCd"></div></div></div>
+  <div class="talk" id="talk"><div class="tchip" id="tChip"></div><div class="tbub"><div class="tlbl">CHIP'S TIPS · チップ君のチップス</div><div id="tEn"></div><div id="tJa"></div><div class="tcd" id="tCd"></div></div></div>
   <div class="ctl"><button class="go" id="go">SPIN</button><button class="auto" id="autoBtn">⏸ Auto</button></div>
   <div class="hint">Space: spin now · A: auto on/off · F: fullscreen · M: sound · Z: undo</div>
 </main>
@@ -138,7 +162,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
   <div class="top"><h2>Called numbers</h2><span class="cnt" id="cnt">0 / 75</span></div>
   <div class="last" id="last"><span class="hint">No numbers yet</span></div>
   <div class="recent" id="recent"></div>
-  <div class="mwrap"><div class="mt">Chance squares — you may open these</div><div class="mini" id="mini"></div></div>
+  <div class="mwrap"><div class="mt">Chance squares — you may open these<br><small>チャンスで開けていいマス</small></div><div class="mini" id="mini"></div></div>
   <div class="board" id="board"></div>
   <div class="tools">
     <button id="undo" title="Undo (Z)">↶ Undo</button>
@@ -153,12 +177,15 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
 <style>
 .ov{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.72);backdrop-filter:blur(3px)}
 .ov.show{display:flex}
-.chance{max-width:min(92vw,1100px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:2.4vh}
-.ch-title{font-size:clamp(36px,9vh,120px);line-height:1.05;color:#fff;text-shadow:0 0 .2em #ff3b5c,0 0 .5em #ff3b5c,0 .06em 0 var(--red);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.chance{max-width:min(92vw,1100px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.5vh}
+.ch-title{font-size:clamp(32px,8vh,110px);line-height:1.05;color:#fff;text-shadow:0 0 .2em #ff3b5c,0 0 .5em #ff3b5c,0 .06em 0 var(--red);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
 .ch-title.roll{animation:none;color:var(--gold);text-shadow:0 0 .3em rgba(244,197,66,.8)}
 @keyframes pop{0%{transform:scale(.2) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
-.ch-sub{font-size:clamp(18px,3.6vh,44px);color:var(--gold);min-height:1.3em}
-.card{display:grid;grid-template-columns:repeat(5,9vh);grid-auto-rows:9vh;gap:6px;padding:12px;border-radius:14px;background:#fffdf5;box-shadow:0 20px 50px rgba(0,0,0,.7)}
+.ch-ja{margin-top:-1.4vh;font-size:clamp(18px,4vh,52px);color:#fff;text-shadow:0 0 .3em #ff3b5c}
+.ch-ja:empty{display:none}
+.ch-sub{font-size:clamp(16px,3.2vh,40px);color:var(--gold);min-height:1.3em;line-height:1.25}
+.ch-sub small{display:block;font-size:.8em;color:#ffe9c4}
+.card{display:grid;grid-template-columns:repeat(5,8.2vh);grid-auto-rows:8.2vh;gap:6px;padding:12px;border-radius:14px;background:#fffdf5;box-shadow:0 20px 50px rgba(0,0,0,.7)}
 .card div{display:grid;place-items:center;border-radius:6px;background:#efe7d1;color:#7a6a45;font-family:"Alfa Slab One",serif;font-size:2.4vh}
 .card .hd{background:var(--red);color:#fff;font-size:4.4vh}
 .card .free{background:#d8ccab;font-size:1.8vh}
@@ -198,23 +225,59 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
 #cut .rn{position:absolute;display:flex;align-items:center;white-space:nowrap;transform:rotate(-9deg);filter:drop-shadow(.06em .08em 0 #000)}
 #cut .r1{top:9vh;left:50%;translate:-50% 0;font-size:min(8.6vw,13vh)}
 #cut .r2{bottom:9vh;left:38%;translate:-50% 0;font-size:min(5vw,7.5vh)}
-#cut .rn i{font-style:normal;display:inline-block;line-height:1;padding:.08em .1em .12em;margin:0 -.03em;border:.045em solid #000;animation:rpop .28s cubic-bezier(.2,1.7,.4,1) both}
-#cut .rn i.sp{background:none!important;border:0;width:.3em}
+#cut .rn i,.tpic .rn i{font-style:normal;display:inline-block;line-height:1;padding:.08em .1em .12em;margin:0 -.03em;border:.045em solid #000;animation:rpop .28s cubic-bezier(.2,1.7,.4,1) both}
+#cut .rn i.sp,.tpic .rn i.sp{background:none!important;border:0;width:.3em}
 @keyframes rpop{from{transform:scale(2.6) rotate(0);opacity:0}}
 #cut.out .rn{animation:cfo .2s forwards}
 #cut.out .slide,#cut.out .red{animation:cout .4s ease-in forwards}
 #cut.out .txt{animation:cfo .2s forwards}
 @keyframes cout{to{transform:translateX(1900px)}}
 @keyframes cfo{to{opacity:0}}
+.mrd{position:absolute;left:3vw;bottom:0;width:34vh;height:41vh;pointer-events:none}
+.ov.show .mrd{animation:mrin .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes mrin{from{transform:translateY(60%) rotate(-8deg);opacity:0}}
+.mrd .mbust{width:100%;height:100%;filter:drop-shadow(0 12px 16px rgba(0,0,0,.6));animation:bob 1.3s ease-in-out infinite alternate}
+.mopen{display:none;position:absolute;left:0;bottom:0;width:44vh;height:56vh}
+.mrd.opening{width:44vh;height:56vh}
+.mrd.opening .mbust{display:none}
+.mrd.opening .mopen{display:block;animation:mrin .7s cubic-bezier(.2,1.4,.4,1) both}
+.mhead{position:absolute;left:50%;top:-4vh;width:30vh;height:36vh;transform:translateX(-50%);filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
+.pcard{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%) rotate(-4deg);display:grid;grid-template-columns:repeat(5,5.4vh);grid-auto-rows:5.4vh;gap:0;padding:8px;background:#fffdf5;border-radius:8px;box-shadow:0 14px 26px rgba(0,0,0,.55)}
+.pcard>i{position:relative;display:grid;place-items:center;border:1.5px solid #3a2a10;margin:-.75px;font:2.2vh "Alfa Slab One",serif;font-style:normal;color:#3a1500;background:#fffdf5}
+.pcard>i.hd{background:var(--red);color:#fff;border-color:#5a0010}
+.pcard>i.fr{font-size:1.1vh}
+.pcard>i.op{background:radial-gradient(circle,#ffe58a,#e0a92c);color:#7a2a00;box-shadow:0 0 18px 6px rgba(255,215,90,.9);z-index:2}
+.pcard>i.op b{position:absolute;inset:0;background:#fffdf5;border:1.5px solid #3a2a10;transform-origin:top;animation:flap 1s .9s cubic-bezier(.4,1.6,.5,1) forwards}
+@keyframes flap{to{transform:perspective(160px) rotateX(-150deg);background:#e9dfc4}}
+.glove{position:absolute;width:6vh;height:6vh;border-radius:50%;background:#fff;border:3px solid #3a1a08;box-shadow:0 4px 8px rgba(0,0,0,.4)}
+.glove.l{left:-3vh;top:45%}.glove.r{right:-3vh;top:45%}
+.poke{position:absolute;width:7vh;height:9vh;z-index:3;transform:translate(-20%,-10%);animation:poke .45s .2s ease-in-out 3 alternate}
+@keyframes poke{to{transform:translate(-20%,-10%) translate(.8vh,1.4vh) scale(.92)}}
+.otag{position:absolute;left:50%;bottom:0;transform:translateX(-50%) rotate(-4deg);white-space:nowrap;padding:.5vh 1.2vw;border-radius:10px;background:var(--red);color:#fff;font-size:clamp(14px,2.4vh,30px);border:3px solid #fff;box-shadow:0 6px 12px rgba(0,0,0,.5);animation:pl .7s infinite alternate}
+.mrd.opening .mbub{left:70%;top:4vh}
+.mrd.opening .mname{display:none}
+.mbub small{display:block;font-size:.85em;color:#7a2a10}
+.mbub{position:absolute;left:62%;top:-2vh;min-width:22vh;max-width:30vw;padding:1.2vh 1.2vw;border-radius:16px;background:#fff;color:#2a1500;font-size:clamp(14px,2.3vh,28px);line-height:1.3;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.mbub:empty{display:none}
+.mbub::after{content:"";position:absolute;left:14px;bottom:-14px;border:8px solid transparent;border-top:14px solid #fff}
+.mname{position:absolute;left:50%;bottom:1vh;transform:translateX(-50%);padding:.3vh 1vw;border-radius:999px;background:#1fb26a;color:#fff;font-size:clamp(12px,1.9vh,22px);border:2px solid #fff;white-space:nowrap}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:30}
 </style>
 <div class="ov" id="chOv">
   <div class="chance">
     <div class="ch-title" id="chTitle">CHANCE!</div>
+    <div class="ch-ja" id="chTitleJa"></div>
     <div class="ch-sub" id="chSub"></div>
     <div class="card" id="card"></div>
-    <button class="go ch-close" id="chClose">OK! Next</button>
+    <button class="go ch-close" id="chClose">OK! Next · 次へ</button>
   </div>
+  <div class="mrd" id="mrd"><svg class="mbust" viewBox="0 0 200 240"><use href="#mrDate" width="200" height="240"/></svg>
+    <div class="mopen" id="mopen">
+      <svg class="mhead" viewBox="0 0 200 240"><use href="#mrDate" width="200" height="240"/></svg>
+      <div class="pcard" id="pcard"></div>
+      <div class="otag">OPEN IT! · 開けてOK！</div>
+    </div>
+    <div class="mbub" id="mBub"></div><div class="mname">Mr. Date</div></div>
 </div>
 <div class="ov" id="cfgOv">
   <div class="dlg" id="cfgForm">
@@ -250,6 +313,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
   <polygon id="bandOut" fill="#fff"/>
   <polygon id="bandEdge" fill="#000"/>
   <g clip-path="url(#bandClip)">
+   <g id="faceChip">
     <rect x="-400" y="200" width="2400" height="500" fill="#c8102e"/>
     <circle cx="850" cy="450" r="610" fill="none" stroke="#fff" stroke-width="46" stroke-dasharray="90 70"/>
     <circle cx="850" cy="450" r="470" fill="#e8384f"/>
@@ -265,10 +329,76 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
     <path d="M500 350 L790 400 L780 370 L505 318Z" fill="#120006"/>
     <path d="M920 400 L1210 350 L1205 318 L930 370Z" fill="#120006"/>
     <ellipse cx="560" cy="585" rx="60" ry="22" fill="#ff8fa3" opacity=".8"/><ellipse cx="1150" cy="585" rx="60" ry="22" fill="#ff8fa3" opacity=".8"/>
+   </g>
+   <g id="faceDate" style="display:none">
+    <rect x="-400" y="200" width="2400" height="500" fill="#ffcc00"/>
+    <g stroke="#ffe680" stroke-width="40" opacity=".7"><line x1="-200" y1="200" x2="-460" y2="700"/><line x1="-40" y1="200" x2="-300" y2="700"/><line x1="120" y1="200" x2="-140" y2="700"/><line x1="280" y1="200" x2="20" y2="700"/><line x1="440" y1="200" x2="180" y2="700"/><line x1="600" y1="200" x2="340" y2="700"/><line x1="760" y1="200" x2="500" y2="700"/><line x1="920" y1="200" x2="660" y2="700"/><line x1="1080" y1="200" x2="820" y2="700"/><line x1="1240" y1="200" x2="980" y2="700"/><line x1="1400" y1="200" x2="1140" y2="700"/><line x1="1560" y1="200" x2="1300" y2="700"/><line x1="1720" y1="200" x2="1460" y2="700"/><line x1="1880" y1="200" x2="1620" y2="700"/><line x1="2040" y1="200" x2="1780" y2="700"/></g>
+    <use href="#mrDate" width="200" height="240" transform="translate(150,-215) scale(7)"/>
+   </g>
   </g>
 </g></g>
 
 </svg><div class="rn r1" id="rn1"></div><div class="rn r2" id="rn2"></div></div>
+<style>
+#intro{position:fixed;inset:0;z-index:40;background:radial-gradient(ellipse at 50% 40%,#14603c 0%,var(--felt) 45%,var(--felt2) 100%);display:grid;place-items:center;overflow:hidden}
+#intro.hide{animation:ifade .6s forwards}
+@keyframes ifade{to{opacity:0;visibility:hidden}}
+.scr{display:none;flex-direction:column;align-items:center;gap:3vh;text-align:center;padding:4vh 4vw;width:100%}
+.scr.on{display:flex;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.tlogo{font-family:"Alfa Slab One",serif;font-size:min(11vw,20vh);line-height:1;color:var(--gold);text-shadow:0 0 .3em rgba(244,197,66,.7),0 .06em 0 #6b4a0e,0 .12em .3em #000}
+.tlogo span{color:#fff;text-shadow:0 0 .35em #ff4d6d,0 .06em 0 var(--red)}
+.tlogo em{display:block;font-style:normal;font-size:.42em;color:#fff;text-shadow:0 0 .3em #3bf0ff,0 0 .7em rgba(59,240,255,.6),0 .06em 0 #0a5a66}
+.tbulbs{display:flex;gap:2.2vw}.tbulbs i{width:16px;height:16px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 12px 4px rgba(255,210,90,.85);animation:bl 1s infinite steps(1)}
+.tbulbs i:nth-child(odd){animation-delay:.5s}
+.tchip2{width:20vh;height:20vh;animation:bob 1s ease-in-out infinite alternate}.tchip2 svg{width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
+.tbtns{display:flex;gap:1.5vw;flex-wrap:wrap;justify-content:center}
+.blink{font-size:clamp(14px,2.2vh,26px);color:var(--dim);animation:bk 1.2s infinite}
+@keyframes bk{50%{opacity:.25}}
+.tcard{position:relative;width:min(92vw,1100px);padding:7vh 4vw 3vh;overflow:hidden;border-radius:26px;background:linear-gradient(180deg,#8a0f22,#4a0612 70%,#2b030a);border:5px solid var(--gold);box-shadow:0 30px 60px rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;gap:1.8vh}
+.tstep{position:absolute;top:2.6vh;left:2.4vw;font:clamp(13px,1.8vh,22px) "Dela Gothic One",sans-serif;color:var(--gold)}
+.tpic{position:relative;height:24vh;width:100%;display:flex;align-items:center;justify-content:center;gap:3vw;flex-wrap:nowrap}
+.tpic .rn{flex:none;display:flex;align-items:center;white-space:nowrap;transform:rotate(-6deg);font-size:min(2.1vw,4.4vh);filter:drop-shadow(.06em .08em 0 #000)}
+.tpic .reel{display:flex;gap:1vw}.tpic .reel b{display:grid;place-items:center;width:13vh;height:17vh;border-radius:12px;background:linear-gradient(180deg,#bdb6a3,#fff 40%,#fff 60%,#bdb6a3);border:4px solid #2a1a03;font:13vh/1 "Alfa Slab One",serif;color:#d4001f;text-shadow:0 0 .2em #ffd54a}
+.tpic .arw{font-size:8vh;color:var(--gold)}
+.tpic .mc{flex:none;display:grid;grid-template-columns:repeat(5,3.9vh);grid-auto-rows:3.9vh;gap:3px;padding:6px;border-radius:8px;background:#fffdf5}
+.tpic .mc i{display:grid;place-items:center;border-radius:4px;background:#efe7d1;font:1.8vh "Alfa Slab One",serif;font-style:normal;color:#3a1500}
+.tpic .mc .hd{background:var(--red);color:#fff}.tpic .mc .fr{background:#d8ccab;font-size:1vh}
+.tpic .mc .hl{background:var(--gold);animation:pl .7s infinite alternate}
+.tpic .chipS{width:18vh;height:18vh}.tpic .chipS svg{width:100%;height:100%}
+.tpic .bb{max-width:40vw;padding:1.4vh 1.4vw;border-radius:16px;background:#fffdf5;color:#2a1500;font-size:2.2vh;text-align:left}
+.tpic .pill{position:absolute;right:16%;bottom:2vh;padding:.4vh 1vw;border-radius:999px;background:var(--red);color:#fff;font-size:2vh}
+.tpic .bingo{font:min(10vw,16vh)/1 "Alfa Slab One",serif;color:var(--gold);text-shadow:0 0 .3em rgba(244,197,66,.8),0 .06em 0 #6b4a0e;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.ten{font-size:clamp(20px,3.8vh,46px);color:#fff;margin:0}
+.tenb{font:clamp(15px,2.3vh,28px)/1.4 "Dela Gothic One",sans-serif;color:#ffe9c4;margin:0;max-width:60ch}
+.tja{font-size:clamp(18px,3vh,38px);color:var(--gold);margin:.6vh 0 0}
+.tjab{font:clamp(14px,2.1vh,26px)/1.5 "Dela Gothic One",sans-serif;color:#ffd6a0;margin:0;max-width:60ch}
+.tnav{display:flex;align-items:center;justify-content:space-between;gap:2vw;width:100%;margin-top:1vh}
+.tdots{display:flex;gap:10px}.tdots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.3)}.tdots i.on{background:var(--gold)}
+.tsec{font:clamp(13px,1.9vh,22px) "Dela Gothic One",sans-serif;min-height:44px;padding:.8vh 1.6vw;border-radius:999px;border:2px solid var(--gold2);background:rgba(0,0,0,.35);color:var(--ink);cursor:pointer}
+.tsec:disabled{opacity:.3;cursor:default}
+.tsec:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.tskip{position:absolute;top:1.6vh;right:1.6vw}
+</style>
+<div id="intro">
+  <section class="scr on" id="scrTitle">
+    <div class="tbulbs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="tlogo"><em>NagaiLab</em>BIN<span>GO</span></div>
+    <div class="tchip2" id="tChip2"></div>
+    <div class="tbtns"><button class="go" id="tStart">START · スタート</button><button class="tsec" id="tNew" hidden>New game · はじめから</button></div>
+    <div class="blink" id="tHint">Click START or press Space · STARTを押すかスペースキーで開始</div>
+    <div class="tbulbs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </section>
+  <section class="scr" id="scrTut">
+    <div class="tcard">
+      <button class="tsec tskip" id="tutSkip">Skip · スキップ</button>
+      <div class="tstep" id="tutStep"></div>
+      <div class="tpic" id="tutPic"></div>
+      <h2 class="ten" id="tutEn"></h2><p class="tenb" id="tutEnB"></p>
+      <h3 class="tja" id="tutJa"></h3><p class="tjab" id="tutJaB"></p>
+      <div class="tnav"><button class="tsec" id="tutBack">◀ Back · 戻る</button><div class="tdots" id="tutDots"></div><button class="go" id="tutNext"></button></div>
+    </div>
+  </section>
+</div>
 <div id="dim"></div><div id="big"></div>
 <canvas id="fx"></canvas>
 
@@ -340,7 +470,8 @@ function ransom(el,str,base){                // 1文字ずつ箱に入った切�
     let k;do{k=rnd(P.length)}while(k===prev);prev=k;
     const sz=(.74+Math.random()*.56).toFixed(2),r=(Math.random()*28-14).toFixed(1),y=(Math.random()*.16-.08).toFixed(2);
     return `<i style="background:${P[k][0]};color:${P[k][1]};font-family:${F[rnd(3)]},sans-serif;font-size:${sz}em;translate:0 ${y}em;rotate:${r}deg;animation-delay:${base+i*85}ms">${esc(ch)}</i>`}).join('')}
-async function cutIn(l1='WAIT A SEC!!',l2='GONNA NUDGE THAT NUMBER!',hold=1500){
+async function cutIn(l1='WAIT A SEC!!',l2='GONNA NUDGE THAT NUMBER!',hold=1500,who='chip'){
+  $('faceChip').style.display=who==='date'?'none':'';$('faceDate').style.display=who==='date'?'':'none';
   bgmDuck(.35);setTimeout(()=>bgmDuck(1),hold+600);
   ransom($('rn1'),l1,180);ransom($('rn2'),l2,520);
   $('bandOut').setAttribute('points',torn(272,628,34));
@@ -459,11 +590,11 @@ const COLS='BINGO';
 // チャンスの種類＝ルーレットの範囲。最後は必ずルーレットで「開けるマス」を1つに決める
 const ALL=[...Array(25).keys()].filter(i=>i!==12).map(i=>[Math.floor(i/5),i%5]);
 const CHANCES=[
-  {name:'ROULETTE CHANCE!',w:34,make:()=>({cells:ALL,area:'all 24 squares'})},
-  {name:'CORNER CHANCE!',w:18,make:()=>({cells:[[0,0],[0,4],[4,0],[4,4]],area:'the 4 corners'})},
-  {name:'COLUMN CHANCE!',w:16,make:()=>{const c=rnd(5);return{cells:[0,1,2,3,4].filter(r=>!(r===2&&c===2)).map(r=>[r,c]),area:`column ${COLS[c]}`}}},
-  {name:'ROW CHANCE!',w:16,make:()=>{const r=rnd(5);return{cells:[0,1,2,3,4].filter(c=>!(r===2&&c===2)).map(c=>[r,c]),area:`row ${r+1} from the top`}}},
-  {name:'DIAGONAL CHANCE!',w:16,make:()=>({cells:[0,1,3,4].flatMap(i=>[[i,i],[i,4-i]]),area:'the diagonals'})},
+  {name:'ROULETTE CHANCE!',ja:'ルーレットチャンス！',w:34,make:()=>({cells:ALL,area:'all 24 squares',areaJa:'24マスの中から'})},
+  {name:'CORNER CHANCE!',ja:'四隅チャンス！',w:18,make:()=>({cells:[[0,0],[0,4],[4,0],[4,4]],area:'the 4 corners',areaJa:'四隅の中から'})},
+  {name:'COLUMN CHANCE!',ja:'タテ列チャンス！',w:16,make:()=>{const c=rnd(5);return{cells:[0,1,2,3,4].filter(r=>!(r===2&&c===2)).map(r=>[r,c]),area:`column ${COLS[c]}`,areaJa:`${COLS[c]}列の中から`}}},
+  {name:'ROW CHANCE!',ja:'ヨコ列チャンス！',w:16,make:()=>{const r=rnd(5);return{cells:[0,1,2,3,4].filter(c=>!(r===2&&c===2)).map(c=>[r,c]),area:`row ${r+1} from the top`,areaJa:`上から${r+1}段目の中から`}}},
+  {name:'DIAGONAL CHANCE!',ja:'ナナメチャンス！',w:16,make:()=>({cells:[0,1,3,4].flatMap(i=>[[i,i],[i,4-i]]),area:'the diagonals',areaJa:'ナナメのラインの中から'})},
 ];
 const rnd=n=>Math.floor(Math.random()*n);
 function pickChance(){let t=CHANCES.reduce((a,c)=>a+c.w,0),x=Math.random()*t;for(const c of CHANCES){if((x-=c.w)<0)return c}return CHANCES[0]}
@@ -474,7 +605,17 @@ function drawCard(cands){
   $('card').innerHTML=h;
 }
 const ord=n=>n+(['th','st','nd','rd'][n]||'th');
+function showOpen(goal){                  // Mr. Date がカードの決まったマスを開けている絵
+  const [gr,gc]=goal;let h='BINGO'.split('').map(c=>`<i class="hd">${c}</i>`).join('');
+  for(let i=0;i<25;i++){const r=Math.floor(i/5),c=i%5;h+=i===12?'<i class="fr">FREE</i>':(r===gr&&c===gc)?'<i class="op">★<b></b></i>':'<i></i>'}
+  const pc=$('pcard');pc.innerHTML=h+'<span class="glove l"></span><span class="glove r"></span>'+
+    `<svg class="poke" viewBox="0 0 60 80" style="left:${(gc+.55)*20}%;top:${(gr+1.5)/6*100}%"><path d="M22 4 Q30 0 34 8 L36 40 Q50 36 54 48 Q58 66 44 76 L20 76 Q8 66 10 48 L12 38 Q16 34 22 36Z" fill="#fff" stroke="#3a1a08" stroke-width="4" stroke-linejoin="round"/><path d="M36 46 L36 56 M24 44 L24 56" stroke="#3a1a08" stroke-width="3" stroke-linecap="round"/></svg>`;
+  $('mrd').classList.add('opening');
+}
 const cellName=([r,c])=>`${COLS[c]} column, ${ord(r+1)} from the top`;
+const cellNameJa=([r,c])=>`${COLS[c]}列・上から${r+1}番目`;
+const bi=(en,ja)=>{const e=document.createElement('span');e.textContent=en;const j=document.createElement('small');j.textContent=ja;return [e,j]};
+const setBi=(id,en,ja)=>$(id).replaceChildren(...bi(en,ja));
 async function runChance(){
   const taken=new Set(S.log.filter(e=>e.t==='c'&&e.cell).map(e=>e.cell[0]*5+e.cell[1]));
   let ch,res;for(let i=0;i<40;i++){ch=pickChance();res=ch.make();res.cells=res.cells.filter(([r,c])=>!taken.has(r*5+c));if(res.cells.length)break}
@@ -483,13 +624,14 @@ async function runChance(){
   $('stage').classList.add('party');fanfare();burst(220);
   const T=$('chTitle'),sub=$('chSub');
   $('chOv').classList.add('show');$('chClose').style.visibility='hidden';
-  T.classList.add('roll');sub.textContent='Which chance will it be…?';drawCard([]);
+  $('mrd').classList.remove('opening');setBi('mBub',"I'm Mr. Date! Let's pick your chance!",'Mr. Dateだよ！チャンスを決めよう！');
+  T.classList.add('roll');setBi('chSub','Which chance will it be…?','どのチャンスかな…？');$('chTitleJa').textContent='';drawCard([]);
   let delay=140;
-  while(delay<760){T.textContent=CHANCES[rnd(CHANCES.length)].name;rollTick();await wait(delay);delay*=1.09}
-  T.classList.remove('roll');T.textContent=ch.name;
+  while(delay<760){const x=CHANCES[rnd(CHANCES.length)];T.textContent=x.name;$('chTitleJa').textContent=x.ja;rollTick();await wait(delay);delay*=1.09}
+  T.classList.remove('roll');T.textContent=ch.name;$('chTitleJa').textContent=ch.ja;
   T.style.animation='none';void T.offsetWidth;T.style.animation='';
   fanfare();burst(160);
-  sub.textContent=`The roulette picks one square from ${res.area}!`;drawCard(res.cells);
+  setBi('chSub',`The roulette picks one square from ${res.area}!`,`${res.areaJa}ルーレットで1マス決定！`);setBi('mBub','Rolling, rolling…!','回れ回れ〜！');drawCard(res.cells);
   await wait(1600);
   // マスのルーレット：ランダムに光が飛び、だんだん遅くなって止まる
   let cur=-1,d=170;const n=res.cells.length,gi=res.cells.findIndex(x=>x[0]===goal[0]&&x[1]===goal[1]);
@@ -502,12 +644,12 @@ async function runChance(){
   await wait(900);
   const el=cardCell(goal);el.className='hl';el.textContent='★';ding();fanfare();
   const r=el.getBoundingClientRect();burst(140,r.left+r.width/2,r.top+r.height/2);
-  sub.textContent=`Open the square: ${cellName(goal)}!`;
+  setBi('chSub',`Open the square: ${cellName(goal)}!`,`${cellNameJa(goal)}のマスを開けてOK！`);setBi('mBub','Open it like this!','こうやって開けてね！');showOpen(goal);
   $('chClose').style.visibility='visible';$('chClose').focus();
-  if(S.auto){let k=12;const b=$('chClose'),u=()=>b.textContent=`OK! Next (${k})`;u();chT=setInterval(()=>{if(--k<=0)closeChance();else u()},1000)}
+  if(S.auto){let k=12;const b=$('chClose'),u=()=>b.textContent=`OK! Next · 次へ (${k})`;u();chT=setInterval(()=>{if(--k<=0)closeChance();else u()},1000)}
   S.log.push({t:'c',name:ch.name.replace('!',''),sub:cellName(goal),cell:goal});save();renderBoard();
 }
-function closeChance(){clearInterval(chT);$('chClose').textContent='OK! Next';$('chOv').classList.remove('show');$('stage').classList.remove('party');$('res').innerHTML='<small>Chance over! On to the next spin</small>';busy=false;$('go').disabled=false;$('go').focus();scheduleNext()}
+function closeChance(){clearInterval(chT);$('chClose').textContent='OK! Next · 次へ';$('chOv').classList.remove('show');$('stage').classList.remove('party');$('res').innerHTML='<small>Chance over! On to the next spin</small>';busy=false;$('go').disabled=false;$('go').focus();scheduleNext()}
 
 /* ---------- draw ---------- */
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -536,44 +678,94 @@ async function bigShow(n){
   }
   fly.remove();renderBoard(n);pop();bgmDuck(1);
 }
+/* ---------- title & tutorial ---------- */
+let inIntro=true,tutI=0;
+const mc=(hl)=>'<div class="mc">'+'BINGO'.split('').map(c=>`<i class="hd">${c}</i>`).join('')+[...Array(25)].map((_,i)=>i===12?'<i class="fr">FREE</i>':`<i class="${i===hl?'hl':''}">${i===hl?'★':''}</i>`).join('')+'</div>';
+const TUT=[
+ {pic:()=>`<div class="reel"><b>4</b><b>2</b></div><div class="arw">➜</div>${mc(18)}`,
+  en:['Spin for numbers','The slot picks a number. If it is on your paper card, mark it!'],
+  ja:['スロットで番号を決めよう','スロットが番号を選びます。紙のカードに同じ番号があったら印をつけよう！']},
+ {pic:()=>`<div class="chipS">${CHIP()}</div><div class="bb">CHIP'S TIPS · チップ君のチップス</div><div class="pill">Next spin in 10 · あと10秒</div>`,
+  en:['Auto spin every 10 seconds','A new number comes up every 10 seconds. In between, enjoy “Chip\'s Tips”: fun BINGO trivia from Chip.'],
+  ja:['10秒ごとに自動で抽選','10秒ごとに次の番号が出ます。その間はチップ君が「チップ君のチップス」でビンゴの豆知識を話すよ。']},
+ {pic:el=>{el.innerHTML=`<div class="chipS">${CHIP()}</div><div class="rn" id="tRn"></div>`;ransom(el.querySelector('#tRn'),'WAIT A SEC!!',100)},
+  en:['Watch out for Chip!','Sometimes Chip barges in and nudges a reel. The number shown BIG at the end is the real one.'],
+  ja:['チップ君に注意！','チップ君が割り込んで、数字をずらすことがあります。最後に大きく表示された番号が本当の番号です。']},
+ {pic:el=>{el.innerHTML=`<div class="chipS"><svg viewBox="0 0 200 240" style="width:100%;height:100%"><use href="#mrDate" width="200" height="240"/></svg></div><div class="rn" id="tRn"></div>${mc(7)}`;ransom(el.querySelector('#tRn'),'NAGAI CHANCE!!',100)},
+  en:['Nagai Chance with Mr. Date','Now and then Mr. Date breaks in with a cut-in. His roulette picks one square that everyone may open, whatever its number. It is saved on the mini card at the right.'],
+  ja:['Mr. DateのNagaiチャンス','ときどきMr. Dateがカットインで割り込みます。彼のルーレットで決まったマスは、番号に関係なく全員が開けてOK。右側の小さなカードに記録されます。']},
+ {pic:()=>`<div class="bingo">BINGO!</div>`,
+  en:['Got a line? Shout BINGO!','Five in a row, across, down or diagonally, wins. Shout it loud!'],
+  ja:['そろったら「ビンゴ！」','タテ・ヨコ・ナナメのどれか1列そろったら、大きな声で「ビンゴ！」と叫ぼう！']},
+];
+const CHIP=()=>document.querySelector('.pusher svg').outerHTML;
+function showTut(i){
+  tutI=Math.max(0,Math.min(TUT.length-1,i));const t=TUT[tutI],pic=$('tutPic');
+  $('scrTitle').classList.remove('on');const sc=$('scrTut');sc.classList.remove('on');void sc.offsetWidth;sc.classList.add('on');
+  $('tutStep').textContent=`${tutI+1} / ${TUT.length}`;
+  const r=t.pic(pic);if(typeof r==='string')pic.innerHTML=r;
+  $('tutEn').textContent=t.en[0];$('tutEnB').textContent=t.en[1];$('tutJa').textContent=t.ja[0];$('tutJaB').textContent=t.ja[1];
+  $('tutBack').disabled=tutI===0;
+  $('tutNext').textContent=tutI===TUT.length-1?"Let's play! · はじめる":'Next · 次へ ▶';
+  $('tutDots').innerHTML=TUT.map((_,k)=>`<i class="${k===tutI?'on':''}"></i>`).join('');
+  rollTick();if(tutI===TUT.length-1){fanfare();burst(120,innerWidth/2,innerHeight*.35)}
+  $('tutNext').focus();
+}
+function endIntro(){if(!inIntro)return;inIntro=false;const it=$('intro');it.classList.add('hide');setTimeout(()=>it.style.display='none',650);ding();setTimeout(scheduleNext,700)}
+function startFromTitle(){audio();boing();showTut(0)}
+$('tChip2').innerHTML=CHIP();
+if(S.drawn.length||S.log.length){$('tStart').textContent=`Continue · 続きから（${S.drawn.length} called）`;$('tNew').hidden=false}
+$('tStart').onclick=startFromTitle;
+$('tNew').onclick=()=>{reset();stopAuto();$('tStart').textContent='START · スタート';$('tNew').hidden=true;startFromTitle()};
+$('tutNext').onclick=()=>tutI<TUT.length-1?showTut(tutI+1):endIntro();
+$('tutBack').onclick=()=>showTut(tutI-1);
+$('tutSkip').onclick=endIntro;
+function introKey(e){
+  const onTitle=$('scrTitle').classList.contains('on');
+  if(e.key===' '||e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault();if(onTitle)startFromTitle();else $('tutNext').click()}
+  else if(e.key==='ArrowLeft'&&!onTitle)showTut(tutI-1);
+  else if(e.key==='Escape'&&!onTitle)endIntro();
+}
 /* ---------- auto mode & Chip's trivia ---------- */
 const FACTS=[
- "Bingo's roots go back to an Italian lottery from the 1500s called “Il Gioco del Lotto d'Italia”.",
- "In 1929, toy salesman Edwin S. Lowe saw people playing “Beano” at a carnival. They marked their cards with dried beans!",
- "Legend says one excited player yelled “Bingo!” instead of “Beano”, and the name stuck.",
- "Edwin Lowe's company later sold another famous game: Yahtzee!",
- "On a 75-ball card, B holds 1–15, I 16–30, N 31–45, G 46–60 and O 61–75.",
- "There are about 552 septillion different 75-ball cards. That's 552 followed by 24 zeros!",
- "The N column has only four numbers, because the middle square is FREE.",
- "Thanks to the FREE square, a line through the middle needs just 4 numbers.",
- "To cover a whole 75-ball card, a “blackout”, all 24 of its numbers have to be called.",
- "In the UK, 90-ball bingo is king. Its tickets have 3 rows and 9 columns.",
- "UK callers love rhyming nicknames: 11 is “legs eleven”, 22 is “two little ducks” and 88 is “two fat ladies”.",
- "In British bingo halls, number 1 is “Kelly's eye” and 90 is “top of the shop”.",
- "Those chunky ink pens for marking bingo cards are called daubers.",
- "Bingo became a favourite way for American churches to raise money in the 1930s.",
- "Bingo halls boomed in Britain after the Betting and Gaming Act of 1960.",
- "Bingo is a classic at Japanese year-end parties and wedding receptions. Prizes included!",
- "It's said Lowe asked Columbia math professor Carl Leffler to design thousands of different cards.",
- "It's said that in the 1800s, German teachers used bingo-style games for spelling and times tables.",
- "People now shout “Bingo!” for any right answer. It means “I've got it!”",
- "This machine only picks numbers that haven't been called yet, so every call is brand new.",
- "Nagai Chance shows up on about {rate}% of spins. Keep your eyes peeled!",
- "Psst… sometimes I sneak in and nudge a reel at the very last second. Heh heh.",
- "Shout “BINGO!” loud and clear. Nobody can hear a quiet bingo!",
+ {en:"Bingo's roots go back to an Italian lottery from the 1500s called “Il Gioco del Lotto d'Italia”.",ja:"ビンゴのルーツは、1500年代のイタリアの宝くじ「ロット」までさかのぼると言われています。"},
+ {en:"In 1929, toy salesman Edwin S. Lowe saw people playing “Beano” at a carnival. They marked their cards with dried beans!",ja:"1929年、おもちゃのセールスマンのエドウィン・S・ロウは、お祭りで「ビーノ」というゲームを見かけました。印には乾燥豆を使っていたそうです！"},
+ {en:"Legend says one excited player yelled “Bingo!” instead of “Beano”, and the name stuck.",ja:"興奮したプレイヤーが「ビーノ！」ではなく「ビンゴ！」と叫び、その名前が定着した…という伝説があります。"},
+ {en:"Edwin Lowe's company later sold another famous game: Yahtzee!",ja:"ロウの会社は、のちにあの有名なゲーム「ヤッツィー」も売り出しました！"},
+ {en:"On a 75-ball card, B holds 1–15, I 16–30, N 31–45, G 46–60 and O 61–75.",ja:"75ボールのカードでは、Bが1〜15、Iが16〜30、Nが31〜45、Gが46〜60、Oが61〜75です。"},
+ {en:"There are about 552 septillion different 75-ball cards. That's 552 followed by 24 zeros!",ja:"75ボールのカードは約552𥝱（じょ）通り。552のあとに0が24個も並ぶ数です！"},
+ {en:"The N column has only four numbers, because the middle square is FREE.",ja:"N列の数字は4つだけ。真ん中がFREEマスだからです。"},
+ {en:"Thanks to the FREE square, a line through the middle needs just 4 numbers.",ja:"FREEマスのおかげで、真ん中を通る列は数字4つでそろいます。"},
+ {en:"To cover a whole 75-ball card, a “blackout”, all 24 of its numbers have to be called.",ja:"カードを全部埋める「ブラックアウト」には、24個の数字がすべて出る必要があります。"},
+ {en:"In the UK, 90-ball bingo is king. Its tickets have 3 rows and 9 columns.",ja:"イギリスでは90ボールのビンゴが主流。カードは3行×9列です。"},
+ {en:"UK callers love rhyming nicknames: 11 is “legs eleven”, 22 is “two little ducks” and 88 is “two fat ladies”.",ja:"イギリスの読み上げ係は数字にあだ名をつけます。11は「レッグス・イレブン」、22は「2羽のアヒル」、88は「太った2人のご婦人」。"},
+ {en:"In British bingo halls, number 1 is “Kelly's eye” and 90 is “top of the shop”.",ja:"イギリスのビンゴホールでは、1は「ケリーズ・アイ」、90は「トップ・オブ・ザ・ショップ」と呼ばれます。"},
+ {en:"Those chunky ink pens for marking bingo cards are called daubers.",ja:"ビンゴカードに印をつける太いインクペンは「ドーバー」と呼ばれます。"},
+ {en:"Bingo became a favourite way for American churches to raise money in the 1930s.",ja:"1930年代のアメリカでは、ビンゴは教会の資金集めの定番になりました。"},
+ {en:"Bingo halls boomed in Britain after the Betting and Gaming Act of 1960.",ja:"イギリスでは1960年の賭博法をきっかけに、ビンゴホールが大流行しました。"},
+ {en:"Bingo is a classic at Japanese year-end parties and wedding receptions. Prizes included!",ja:"日本では忘年会や結婚式の二次会でビンゴは定番。景品つきでね！"},
+ {en:"It's said Lowe asked Columbia math professor Carl Leffler to design thousands of different cards.",ja:"ロウはコロンビア大学の数学教授カール・レフラーに、何千枚もの違うカードを作ってもらったと言われています。"},
+ {en:"It's said that in the 1800s, German teachers used bingo-style games for spelling and times tables.",ja:"1800年代のドイツでは、ビンゴのようなゲームで子どもにつづりや九九を教えていたと言われています。"},
+ {en:"People now shout “Bingo!” for any right answer. It means “I've got it!”",ja:"今では正解したときにも「ビンゴ！」と言いますね。「当たり！」という意味です。"},
+ {en:"This machine only picks numbers that haven't been called yet, so every call is brand new.",ja:"このマシンはまだ出ていない番号からだけ選ぶので、毎回かならず新しい番号です。"},
+ {en:"Nagai Chance shows up on about {rate}% of spins. Keep your eyes peeled!",ja:"Nagaiチャンスが出る確率は約{rate}%。見逃さないでね！"},
+ {en:"Psst… sometimes I sneak in and nudge a reel at the very last second. Heh heh.",ja:"しーっ…ときどきボクが割り込んで、最後の最後にリールをずらしちゃうよ。へへっ。"},
+ {en:"Shout “BINGO!” loud and clear. Nobody can hear a quiet bingo!",ja:"「ビンゴ！」は大きな声で！小さい声だと誰にも聞こえないよ！"}
 ];
 const AUTO_GAP=10;let deck=[],autoT=null,chT=null,tw=null;
 const dlgOpen=()=>['cfgOv','cfmOv'].some(id=>$(id).classList.contains('show'));
-function nextFact(){if(!deck.length){deck=FACTS.map((_,i)=>i);for(let i=deck.length-1;i>0;i--){const j=rnd(i+1);[deck[i],deck[j]]=[deck[j],deck[i]]}}return FACTS[deck.pop()].replace('{rate}',S.rate)}
-function talk(txt){const t=$('tText');$('talk').classList.add('on');clearInterval(tw);let i=0;t.textContent='';tw=setInterval(()=>{t.textContent=txt.slice(0,++i);if(i>=txt.length)clearInterval(tw)},26)}
+function nextFact(){if(!deck.length){deck=FACTS.map((_,i)=>i);for(let i=deck.length-1;i>0;i--){const j=rnd(i+1);[deck[i],deck[j]]=[deck[j],deck[i]]}}const f=FACTS[deck.pop()];return{en:f.en.replace('{rate}',S.rate),ja:f.ja.replace('{rate}',S.rate)}}
+function talk(f){                        // 英語と日本語を同時にタイプ表示
+  const a=$('tEn'),b=$('tJa');$('talk').classList.add('on');clearInterval(tw);let i=0;a.textContent=b.textContent='';
+  tw=setInterval(()=>{i++;a.textContent=f.en.slice(0,i);b.textContent=f.ja.slice(0,Math.ceil(i*f.ja.length/f.en.length));if(i>=f.en.length)clearInterval(tw)},26)}
 function hideTalk(){$('talk').classList.remove('on');clearInterval(tw)}
 function stopAuto(){clearInterval(autoT);autoT=null;$('tCd').textContent=''}
 function scheduleNext(){
-  stopAuto();if(busy)return;
-  if(S.drawn.length>=S.max){talk("That's every number! Thanks for playing NagaiLab BINGO!");return}
+  stopAuto();if(busy||inIntro)return;
+  if(S.drawn.length>=S.max){talk({en:"That's every number! Thanks for playing NagaiLab BINGO!",ja:"全部の番号が出ました！遊んでくれてありがとう！"});return}
   talk(nextFact());
-  if(!S.auto){$('tCd').textContent='Auto paused · press SPIN';return}
-  let k=AUTO_GAP;const u=()=>$('tCd').textContent=`Next spin in ${k}`;u();
+  if(!S.auto){$('tCd').textContent='Auto paused · 自動停止中';return}
+  let k=AUTO_GAP;const u=()=>$('tCd').textContent=`Next spin in ${k} · あと${k}秒`;u();
   autoT=setInterval(()=>{if(dlgOpen())return;if(--k<=0){stopAuto();draw()}else u()},1000);
 }
 function setAutoBtn(){const b=$('autoBtn');b.textContent=S.auto?'⏸ Auto: ON':'▶ Auto: OFF';b.classList.toggle('off',!S.auto)}
@@ -605,7 +797,7 @@ async function draw(){
   if(chance){                               // 回転中に「Nagaiチャンス!!」が割り込む
     const ps=[R[0].spin(a,P0,null),R[1].spin(b,P1,null)];
     await wait(rf(3000,6000));                 // 3〜6秒回ってから割り込む
-    const ci=cutIn('NAGAI CHANCE!!','TIME TO OPEN A SQUARE!',1900);
+    const ci=cutIn('NAGAI CHANCE!!','MR. DATE: OPEN A SQUARE!',1900,'date');
     await wait(250);R.forEach(r=>r.cancel=true);
     await Promise.all(ps);$('stage').classList.remove('spinning');$('res').innerHTML='<small>Nagai Chance!</small>';
     await ci;await wait(300);return runChance();
@@ -671,6 +863,7 @@ $('bgmFile').onchange=e=>{const f=e.target.files[0];if(!f)return;audio();bgmOn=t
 $('bgmReset').onclick=async()=>{await idbPut(null);bgmStop();bgmStarted=false;if(await loadDefault()){bgmInfo();bgmStart()}else{BG={intro:null,loop:null,name:''};bgmInfo()}};
 $('cfgForm').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveCfg()}});
 addEventListener('keydown',e=>{
+  if(inIntro){introKey(e);return}
   if(e.target.closest&&e.target.closest('input,select'))return;
   const anyDlg=$('cfgOv').classList.contains('show')||$('cfmOv').classList.contains('show');
   if(anyDlg){if(e.key==='Escape'){$('cfgOv').classList.remove('show');$('cfmOv').classList.remove('show')}return}
@@ -691,8 +884,6 @@ $('tChip').innerHTML=document.querySelector('.pusher svg').outerHTML;
 setAutoBtn();
 const unlock=()=>{audio();const r=$('res');if(r.dataset.lock){delete r.dataset.lock;r.innerHTML='<small>Get your cards ready!</small>'}};
 addEventListener('pointerdown',unlock);addEventListener('keydown',unlock);
-if(!ac||ac.state!=='running'){const r=$('res');r.dataset.lock=1;r.innerHTML='<small>🔈 Click anywhere to turn on the sound</small>'}
-scheduleNext();
 }
 </script>
 </body>

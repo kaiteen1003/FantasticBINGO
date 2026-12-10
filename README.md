@@ -4,9 +4,11 @@ A big-screen BINGO caller to use with paper cards. It is a static site with no b
 
 ## How it runs
 
-- **Auto mode (on by default):** a new spin starts every 10 seconds. Between spins, Chip (the casino-chip mascot) shares a piece of BINGO trivia with a countdown.
+- **Title → tutorial → game:** the page opens on a title screen. START (or Space) shows a 5-step tutorial in English and Japanese (→ / ← to page, Esc to skip), then the game begins. If a game is in progress, the title offers Continue or New game.
+
+- **Auto mode (on by default):** a new spin starts every 10 seconds. Between spins, Chip (the casino-chip mascot) shares “Chip's Tips”, BINGO trivia in English and Japanese, with a countdown.
 - Press **SPIN** or Space to spin right away. **Auto: ON / OFF** pauses or resumes the countdown.
-- Browsers only allow sound after the first click or key press, so click anywhere once to turn the sound on.
+- Sound starts when START is pressed on the title screen (browsers block sound until the first click).
 
 | Action | Key |
 | --- | --- |
@@ -25,7 +27,7 @@ A big-screen BINGO caller to use with paper cards. It is a static site with no b
 - Two-digit slot reels (a tens digit of 0 shows as blank). Spin length is random; the ones reel crawls slowly before it stops.
 - The confirmed digits glow, the full number appears huge, then flies into the board on the right.
 - Nudge gag: after a cut-in, Chip pushes one reel by one step.
-- Nagai Chance: a cut-in interrupts the spin and a roulette picks one square on the card that players may open. Chosen squares are recorded on the mini card on the right. In auto mode the chance screen closes by itself after 12 seconds.
+- Nagai Chance: Mr. Date (a tall young dealer) interrupts the spin with a cut-in, and his roulette picks one square on the card that players may open. The chance screen is shown in English and Japanese, and Mr. Date demonstrates opening the square on a paper card. Chosen squares are recorded on the mini card on the right. In auto mode the chance screen closes by itself after 12 seconds.
 
 ## BGM
 
