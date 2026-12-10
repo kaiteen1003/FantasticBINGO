@@ -7,6 +7,7 @@
 <meta name="claude:search" content="A big-screen BINGO caller for paper cards. A two-digit slot machine picks each number, the reels slow down and creep to a stop, and called numbers fly into a board on the right. Runs on auto every 10 seconds while a mascot chip shares BINGO trivia, with surprise cut-ins, a nudge gag and a chance roulette. Casino look: green felt, gold marquee lights.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Dela+Gothic+One&family=Reggae+One&family=Mochiy+Pop+One&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 夜のカジノ。派手だが読みやすく、遠くの席からも見える
@@ -20,7 +21,7 @@ html,body{height:100%;margin:0}
 body{background:radial-gradient(ellipse at 35% 40%,#14603c 0%,var(--felt) 45%,var(--felt2) 100%);color:var(--ink);font:16px/1.4 "Dela Gothic One",system-ui,sans-serif;overflow:hidden;user-select:none}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='%23fff'%3E%3Cpath d='M30 12c6 8 14 13 14 20a7 7 0 0 1-12 5l2 9h-8l2-9a7 7 0 0 1-12-5c0-7 8-12 14-20z'/%3E%3Cpath d='M90 72l12 15-12 15-12-15z'/%3E%3Cpath d='M30 74c-4-6-14-4-14 4 0 8 14 16 14 20 0-4 14-12 14-20 0-8-10-10-14-4z'/%3E%3Cpath d='M90 14a6 6 0 0 1 6 9 6 6 0 1 1-2 9l2 8h-12l2-8a6 6 0 1 1-2-9 6 6 0 0 1 6-9z'/%3E%3C/svg%3E")}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.app{position:relative;display:grid;grid-template-columns:7fr 3fr;height:100vh;gap:1.6vw;padding:2vh 1.6vw}
+.app{position:relative;display:grid;grid-template-columns:7fr 3fr;grid-template-rows:minmax(0,1fr);height:100vh;gap:1.6vw;padding:2vh 1.6vw}
 </style>
 </head>
 <body>
@@ -48,7 +49,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
   <path d="M172 34 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4z" fill="#ffe600" stroke="#2a1608" stroke-width="2"/>
 </symbol></svg>
 <style>
-.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.3vh;position:relative}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.3vh;min-height:0;position:relative}
 .logo{font-family:"Alfa Slab One",serif;font-size:min(5.6vw,10vh);line-height:1;letter-spacing:.06em;color:var(--gold);text-shadow:0 0 .3em rgba(244,197,66,.7),0 .06em 0 #6b4a0e,0 .12em .3em #000}
 .logo em{font-style:normal;font-size:.62em;letter-spacing:.02em;color:#fff;text-shadow:0 0 .3em #3bf0ff,0 0 .7em rgba(59,240,255,.6),0 .06em 0 #0a5a66;margin-right:.25em;vertical-align:.12em}
 .logo span{color:#fff;text-shadow:0 0 .35em #ff4d6d,0 .06em 0 var(--red)}
@@ -75,7 +76,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
 .cell.star{color:var(--red);font-size:calc(var(--cell)*.78)}
 .win.hit{animation:hit .5s 2}
 @keyframes hit{50%{box-shadow:inset 0 0 0 3px var(--gold2),0 0 40px 12px rgba(255,220,100,.9)}}
-.res{display:flex;align-items:center;justify-content:center;gap:1.4vw;min-height:6.5vh}
+.res{display:none}
 .res b{font-family:"Alfa Slab One",serif;font-size:6vh;color:var(--gold);text-shadow:0 0 18px rgba(244,197,66,.6)}
 .res small{font-size:2.6vh;color:var(--dim)}
 .go{font:inherit;font-size:clamp(18px,3.2vh,40px);padding:1vh 4vw;border-radius:999px;border:4px solid #fff3c4;cursor:pointer;color:#3a1500;background:linear-gradient(180deg,#ffe58a,#f4c542 50%,#c9901c);box-shadow:0 8px 0 #7a5410,0 14px 30px rgba(0,0,0,.5);transition:transform .08s}
@@ -98,16 +99,18 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
 .auto{font:clamp(14px,2.2vh,26px) "Dela Gothic One",system-ui,sans-serif;min-height:44px;padding:.9vh 1.6vw;border-radius:999px;border:2px solid var(--gold);background:rgba(0,0,0,.45);color:var(--ink);cursor:pointer}
 .auto.off{border-color:#777;color:#bbb}
 .auto:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.talk{display:flex;align-items:center;gap:1.4vw;width:min(100%,64vw);min-height:13vh;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
+.talk{display:flex;align-items:center;gap:1.4vw;width:min(100%,66vw);min-height:19vh;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
 .talk.on{opacity:1;transform:none}
-.tchip{flex:none;width:10vh;height:10vh;animation:bob 1.1s ease-in-out infinite alternate}
+.tchip{flex:none;width:12vh;height:12vh;animation:bob 1.1s ease-in-out infinite alternate}
 .tchip svg{width:100%;height:100%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
 @keyframes bob{to{transform:translateY(-7px) rotate(5deg)}}
 .tbub{position:relative;flex:1;min-height:9vh;padding:1.1vh 1.4vw 1.6vh;border-radius:18px;background:#fffdf5;color:#2a1500;box-shadow:0 8px 20px rgba(0,0,0,.45)}
 .tbub::before{content:"";position:absolute;left:-18px;top:50%;transform:translateY(-50%);border:12px solid transparent;border-right:20px solid #fffdf5;border-left:0}
+.talk.date .tlbl{color:#1a7a4a}
+.talk.date .tchip{width:13vh;height:15vh}
 .tlbl{font:1.6vh "Dela Gothic One",system-ui,sans-serif;color:var(--red);letter-spacing:.02em}
-#tEn{font:clamp(14px,2.2vh,30px)/1.3 "Dela Gothic One",system-ui,sans-serif}
-#tJa{margin-top:.4vh;font:clamp(13px,2vh,27px)/1.35 "Dela Gothic One",system-ui,sans-serif;color:#7a2a10}
+#tEn{font:800 calc(clamp(17px,3.1vh,42px)*var(--ts,1))/1.3 "M PLUS Rounded 1c",system-ui,sans-serif}
+#tJa{margin-top:.5vh;font:800 calc(clamp(16px,2.9vh,40px)*var(--ts,1))/1.35 "M PLUS Rounded 1c",system-ui,sans-serif;color:#8a2a10}
 .tcd{position:absolute;right:14px;bottom:-1.5vh;padding:.35vh 1vw;border-radius:999px;background:var(--red);color:#fff;font:clamp(12px,1.9vh,24px) "Dela Gothic One",system-ui,sans-serif;box-shadow:0 3px 8px rgba(0,0,0,.4)}
 .tcd:empty{display:none}
 .hint{font-size:13px;color:var(--dim);font-family:system-ui,sans-serif}
@@ -123,7 +126,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
     </div>
   </div>
   <div class="res" id="res"><small>Get your cards ready!</small></div>
-  <div class="talk" id="talk"><div class="tchip" id="tChip"></div><div class="tbub"><div class="tlbl">CHIP'S TIPS · チップ君のチップス</div><div id="tEn"></div><div id="tJa"></div><div class="tcd" id="tCd"></div></div></div>
+  <div class="talk" id="talk"><div class="tchip" id="tChip"></div><div class="tbub"><div class="tlbl" id="tLbl">CHIP'S TIPS · チップ君のチップス</div><div id="tEn"></div><div id="tJa"></div><div class="tcd" id="tCd"></div></div></div>
   <div class="ctl"><button class="go" id="go">SPIN</button><button class="auto" id="autoBtn">⏸ Auto</button></div>
   <div class="hint">Space: spin now · A: auto on/off · F: fullscreen · M: sound · Z: undo</div>
 </main>
@@ -357,7 +360,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
 .blink{font-size:clamp(14px,2.2vh,26px);color:var(--dim);animation:bk 1.2s infinite}
 @keyframes bk{50%{opacity:.25}}
 .tcard{position:relative;width:min(92vw,1100px);padding:7vh 4vw 3vh;overflow:hidden;border-radius:26px;background:linear-gradient(180deg,#8a0f22,#4a0612 70%,#2b030a);border:5px solid var(--gold);box-shadow:0 30px 60px rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;gap:1.8vh}
-.tstep{position:absolute;top:2.6vh;left:2.4vw;font:clamp(13px,1.8vh,22px) "Dela Gothic One",sans-serif;color:var(--gold)}
+.tstep{position:absolute;top:2.6vh;left:2.4vw;font:800 clamp(13px,1.9vh,22px) "M PLUS Rounded 1c",sans-serif;color:var(--gold)}
 .tpic{position:relative;height:24vh;width:100%;display:flex;align-items:center;justify-content:center;gap:3vw;flex-wrap:nowrap}
 .tpic .rn{flex:none;display:flex;align-items:center;white-space:nowrap;transform:rotate(-6deg);font-size:min(2.1vw,4.4vh);filter:drop-shadow(.06em .08em 0 #000)}
 .tpic .reel{display:flex;gap:1vw}.tpic .reel b{display:grid;place-items:center;width:13vh;height:17vh;border-radius:12px;background:linear-gradient(180deg,#bdb6a3,#fff 40%,#fff 60%,#bdb6a3);border:4px solid #2a1a03;font:13vh/1 "Alfa Slab One",serif;color:#d4001f;text-shadow:0 0 .2em #ffd54a}
@@ -367,16 +370,17 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
 .tpic .mc .hd{background:var(--red);color:#fff}.tpic .mc .fr{background:#d8ccab;font-size:1vh}
 .tpic .mc .hl{background:var(--gold);animation:pl .7s infinite alternate}
 .tpic .chipS{width:18vh;height:18vh}.tpic .chipS svg{width:100%;height:100%}
-.tpic .bb{max-width:40vw;padding:1.4vh 1.4vw;border-radius:16px;background:#fffdf5;color:#2a1500;font-size:2.2vh;text-align:left}
+.tpic .bb{font-weight:800;max-width:40vw;padding:1.4vh 1.4vw;border-radius:16px;background:#fffdf5;color:#2a1500;font-size:2.2vh;text-align:left}
 .tpic .pill{position:absolute;right:16%;bottom:2vh;padding:.4vh 1vw;border-radius:999px;background:var(--red);color:#fff;font-size:2vh}
 .tpic .bingo{font:min(10vw,16vh)/1 "Alfa Slab One",serif;color:var(--gold);text-shadow:0 0 .3em rgba(244,197,66,.8),0 .06em 0 #6b4a0e;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
-.ten{font-size:clamp(20px,3.8vh,46px);color:#fff;margin:0}
-.tenb{font:clamp(15px,2.3vh,28px)/1.4 "Dela Gothic One",sans-serif;color:#ffe9c4;margin:0;max-width:60ch}
-.tja{font-size:clamp(18px,3vh,38px);color:var(--gold);margin:.6vh 0 0}
-.tjab{font:clamp(14px,2.1vh,26px)/1.5 "Dela Gothic One",sans-serif;color:#ffd6a0;margin:0;max-width:60ch}
+.tcard{font-family:"M PLUS Rounded 1c",system-ui,sans-serif;font-weight:800}
+.ten{font-size:clamp(20px,3.8vh,46px);color:#fff;margin:0;font-weight:800}
+.tenb{font:800 clamp(15px,2.4vh,30px)/1.45 "M PLUS Rounded 1c",sans-serif;color:#ffe9c4;margin:0;max-width:60ch}
+.tja{font-size:clamp(18px,3vh,38px);color:var(--gold);margin:.6vh 0 0;font-weight:800}
+.tjab{font:800 clamp(14px,2.3vh,28px)/1.5 "M PLUS Rounded 1c",sans-serif;color:#ffd6a0;margin:0;max-width:60ch}
 .tnav{display:flex;align-items:center;justify-content:space-between;gap:2vw;width:100%;margin-top:1vh}
 .tdots{display:flex;gap:10px}.tdots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.3)}.tdots i.on{background:var(--gold)}
-.tsec{font:clamp(13px,1.9vh,22px) "Dela Gothic One",sans-serif;min-height:44px;padding:.8vh 1.6vw;border-radius:999px;border:2px solid var(--gold2);background:rgba(0,0,0,.35);color:var(--ink);cursor:pointer}
+.tsec{font:800 clamp(13px,2vh,23px) "M PLUS Rounded 1c",sans-serif;min-height:44px;padding:.8vh 1.6vw;border-radius:999px;border:2px solid var(--gold2);background:rgba(0,0,0,.35);color:var(--ink);cursor:pointer}
 .tsec:disabled{opacity:.3;cursor:default}
 .tsec:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .tskip{position:absolute;top:1.6vh;right:1.6vw}
@@ -688,8 +692,8 @@ const TUT=[
   en:['Spin for numbers','The slot picks a number. If it is on your paper card, mark it!'],
   ja:['スロットで番号を決めよう','スロットが番号を選びます。紙のカードに同じ番号があったら印をつけよう！']},
  {pic:()=>`<div class="chipS">${CHIP()}</div><div class="bb">CHIP'S TIPS · チップ君のチップス</div><div class="pill">Next spin in 10 · あと10秒</div>`,
-  en:['Auto spin every 10 seconds','A new number comes up every 10 seconds. In between, enjoy “Chip\'s Tips”: fun BINGO trivia from Chip.'],
-  ja:['10秒ごとに自動で抽選','10秒ごとに次の番号が出ます。その間はチップ君が「チップ君のチップス」でビンゴの豆知識を話すよ。']},
+  en:['Auto spin every 10 seconds','A new number comes up every 10 seconds. In between, enjoy Chip\'s Tips (BINGO trivia) or Mr. Date\'s Words (a little spicy).'],
+  ja:['10秒ごとに自動で抽選','10秒ごとに次の番号が出ます。その間は「チップ君のチップス」（ビンゴの豆知識）か「Mr. Dateのお言葉」（ちょっと辛口）が流れるよ。']},
  {pic:el=>{el.innerHTML=`<div class="chipS">${CHIP()}</div><div class="rn" id="tRn"></div>`;ransom(el.querySelector('#tRn'),'WAIT A SEC!!',100)},
   en:['Watch out for Chip!','Sometimes Chip barges in and nudges a reel. The number shown BIG at the end is the real one.'],
   ja:['チップ君に注意！','チップ君が割り込んで、数字をずらすことがあります。最後に大きく表示された番号が本当の番号です。']},
@@ -701,6 +705,7 @@ const TUT=[
   ja:['そろったら「ビンゴ！」','タテ・ヨコ・ナナメのどれか1列そろったら、大きな声で「ビンゴ！」と叫ぼう！']},
 ];
 const CHIP=()=>document.querySelector('.pusher svg').outerHTML;
+const DATE_SVG='<svg viewBox="0 0 200 240"><use href="#mrDate" width="200" height="240"/></svg>';
 function showTut(i){
   tutI=Math.max(0,Math.min(TUT.length-1,i));const t=TUT[tutI],pic=$('tutPic');
   $('scrTitle').classList.remove('on');const sc=$('scrTut');sc.classList.remove('on');void sc.offsetWidth;sc.classList.add('on');
@@ -752,30 +757,40 @@ const FACTS=[
  {en:"This machine only picks numbers that haven't been called yet, so every call is brand new.",ja:"このマシンはまだ出ていない番号からだけ選ぶので、毎回かならず新しい番号です。"},
  {en:"Nagai Chance shows up on about {rate}% of spins. Keep your eyes peeled!",ja:"Nagaiチャンスが出る確率は約{rate}%。見逃さないでね！"},
  {en:"Psst… sometimes I sneak in and nudge a reel at the very last second. Heh heh.",ja:"しーっ…ときどきボクが割り込んで、最後の最後にリールをずらしちゃうよ。へへっ。"},
- {en:"Shout “BINGO!” loud and clear. Nobody can hear a quiet bingo!",ja:"「ビンゴ！」は大きな声で！小さい声だと誰にも聞こえないよ！"},
- // 皮肉ネタ
+ {en:"Shout “BINGO!” loud and clear. Nobody can hear a quiet bingo!",ja:"「ビンゴ！」は大きな声で！小さい声だと誰にも聞こえないよ！"}
+];
+// Mr. Dateのお言葉（辛口）
+const WORDS=[
  {en:"To everyone saying “I'm bad at bingo”: don't worry. You probably won't get one this time either.",ja:"「僕ビンゴ弱いから〜」って言ってる人、大丈夫。たぶん今回もビンゴしないよ。"},
  {en:"One away from bingo? Tradition says the next three numbers will all miss you.",ja:"リーチの人、ここから3回連続で外れるのがお約束だよ。"},
  {en:"Staring at the prizes instead of your card? A few numbers just went by.",ja:"景品ばっかり見てカードを見てない人、もう何個か番号出てるよ。"},
  {en:"For those asking “What was the last number?”: they're all on the right. You're welcome.",ja:"「さっきの番号なんだっけ？」って聞く人のために、右側に全部書いてあるよ。優しいでしょ？"},
- {en:"My gut says the person grinning the most hasn't opened a single square yet.",ja:"ボクの勘だと、一番ニヤニヤしてる人がまだ1マスも開いてない。"},
+ {en:"My gut says the person grinning the most hasn't opened a single square yet.",ja:"僕の勘だと、一番ニヤニヤしてる人がまだ1マスも開いてない。"},
  {en:"Bingo is pure luck. In other words, it shows how you've been behaving lately.",ja:"ビンゴは運のゲーム。つまり、日頃の行いがバレるゲームです。"},
- {en:"Counting on Mr. Date to save you? He's not that reliable.",ja:"Mr. Dateのチャンスに期待してる人、彼はけっこう気まぐれだよ。"},
+ {en:"Counting on my chance to save you? I'm not that reliable.",ja:"僕のチャンスに期待してる人、僕けっこう気まぐれだよ。"},
  {en:"“Just one more!” always takes the longest. Just like life.",ja:"「あと1個！」が一番長い。人生と同じだね。"},
  {en:"Mr. Date is based on a real person? No way. Couldn't be.",ja:"Mr. Dateにモデルがいるって？そんなまさか。"}
 ];
-const AUTO_GAP=10;let deck=[],autoT=null,chT=null,tw=null;
+const AUTO_GAP=10;let deck=[],wdeck=[],autoT=null,chT=null,tw=null;
 const dlgOpen=()=>['cfgOv','cfmOv'].some(id=>$(id).classList.contains('show'));
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+function nextWords(){if(!wdeck.length)wdeck=shuf(WORDS.map((_,i)=>i));return WORDS[wdeck.pop()]}
 function nextFact(){if(!deck.length){deck=FACTS.map((_,i)=>i);for(let i=deck.length-1;i>0;i--){const j=rnd(i+1);[deck[i],deck[j]]=[deck[j],deck[i]]}}const f=FACTS[deck.pop()];return{en:f.en.replace('{rate}',S.rate),ja:f.ja.replace('{rate}',S.rate)}}
-function talk(f){                        // 英語と日本語を同時にタイプ表示
-  const a=$('tEn'),b=$('tJa');$('talk').classList.add('on');clearInterval(tw);let i=0;a.textContent=b.textContent='';
+function talk(f,who='chip'){                        // 英語と日本語を同時にタイプ表示
+  const a=$('tEn'),b=$('tJa'),st=$('stage'),tk=$('talk');tk.classList.add('on');
+  tk.classList.toggle('date',who==='date');$('tChip').innerHTML=who==='date'?DATE_SVG:CHIP();
+  $('tLbl').textContent=who==='date'?"MR. DATE'S WORDS · Mr. Dateのお言葉":"CHIP'S TIPS · チップ君のチップス";clearInterval(tw);let i=0;
+  // 全文を入れて測り、画面からはみ出す長さなら文字を少しずつ縮める
+  a.textContent=f.en;b.textContent=f.ja;let ts=1;tk.style.setProperty('--ts',1);
+  while(st.scrollHeight>st.clientHeight+1&&ts>.55){ts-=.05;tk.style.setProperty('--ts',ts.toFixed(2))}
+  a.textContent=b.textContent='';
   tw=setInterval(()=>{i++;a.textContent=f.en.slice(0,i);b.textContent=f.ja.slice(0,Math.ceil(i*f.ja.length/f.en.length));if(i>=f.en.length)clearInterval(tw)},26)}
 function hideTalk(){$('talk').classList.remove('on');clearInterval(tw)}
 function stopAuto(){clearInterval(autoT);autoT=null;$('tCd').textContent=''}
 function scheduleNext(){
   stopAuto();if(busy||inIntro)return;
   if(S.drawn.length>=S.max){talk({en:"That's every number! Thanks for playing NagaiLab BINGO!",ja:"全部の番号が出ました！遊んでくれてありがとう！"});return}
-  talk(nextFact());
+  if(Math.random()<.4)talk(nextWords(),'date');else talk(nextFact());   // どちらか一方を表示
   if(!S.auto){$('tCd').textContent='Auto paused · 自動停止中';return}
   let k=AUTO_GAP;const u=()=>$('tCd').textContent=`Next spin in ${k} · あと${k}秒`;u();
   autoT=setInterval(()=>{if(dlgOpen())return;if(--k<=0){stopAuto();draw()}else u()},1000);

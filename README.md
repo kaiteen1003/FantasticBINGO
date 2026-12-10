@@ -6,7 +6,7 @@ A big-screen BINGO caller to use with paper cards. It is a static site with no b
 
 - **Title → tutorial → game:** the page opens on a title screen. START (or Space) shows a 5-step tutorial in English and Japanese (→ / ← to page, Esc to skip), then the game begins. If a game is in progress, the title offers Continue or New game.
 
-- **Auto mode (on by default):** a new spin starts every 10 seconds. Between spins, Chip (the casino-chip mascot) shares “Chip's Tips”, BINGO trivia in English and Japanese, with a countdown.
+- **Auto mode (on by default):** a new spin starts every 10 seconds. Between spins, either Chip shares “Chip's Tips” (BINGO trivia) or Mr. Date shares “Mr. Date's Words” (a little spicy), in English and Japanese, with a countdown.
 - Press **SPIN** or Space to spin right away. **Auto: ON / OFF** pauses or resumes the countdown.
 - Sound starts when START is pressed on the title screen (browsers block sound until the first click).
 
