@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NagaiLab BINGO</title>
+<meta name="claude:search" content="大画面に映して使うBINGO抽選マシン。2桁の数字をスロットリールで決め、リールは減速しながらゆっくり止まる。右側に出た番号の一覧ボードを表示し、5%の確率でカードの場所を指定して開けられるチャンス演出が発生する。カジノ風の緑のフェルトと金色の電飾のデザイン。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Dela+Gothic+One&family=Reggae+One&family=Mochiy+Pop+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 夜のカジノ。派手だが読みやすく、遠くの席からも見える
+   IDEA: 電飾付きのスロット筐体と、ディーラー卓のスコアボード
+   PICTURE: 左7割の2連リール、右3割のBINGOボード
+   COLOUR and TYPE: 緑フェルト #0b3d27 / 金 #f4c542 / 赤 #c8102e、Alfa Slab One + Dela Gothic One
+   LAYOUT: 100vh固定の2カラム、スクロールなし */
+:root{color-scheme:dark;--felt:#0b3d27;--felt2:#05200f;--gold:#f4c542;--gold2:#a8771c;--red:#c8102e;--ink:#fff7e0;--dim:#9fb8a8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 35% 40%,#14603c 0%,var(--felt) 45%,var(--felt2) 100%);color:var(--ink);font:16px/1.4 "Dela Gothic One",system-ui,sans-serif;overflow:hidden;user-select:none}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='%23fff'%3E%3Cpath d='M30 12c6 8 14 13 14 20a7 7 0 0 1-12 5l2 9h-8l2-9a7 7 0 0 1-12-5c0-7 8-12 14-20z'/%3E%3Cpath d='M90 72l12 15-12 15-12-15z'/%3E%3Cpath d='M30 74c-4-6-14-4-14 4 0 8 14 16 14 20 0-4 14-12 14-20 0-8-10-10-14-4z'/%3E%3Cpath d='M90 14a6 6 0 0 1 6 9 6 6 0 1 1-2 9l2 8h-12l2-8a6 6 0 1 1-2-9 6 6 0 0 1 6-9z'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.app{position:relative;display:grid;grid-template-columns:7fr 3fr;height:100vh;gap:1.6vw;padding:2vh 1.6vw}
+</style>
+</head>
+<body>
+<style>
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;position:relative}
+.logo{font-family:"Alfa Slab One",serif;font-size:clamp(32px,6.4vw,120px);line-height:1;letter-spacing:.06em;color:var(--gold);text-shadow:0 0 .3em rgba(244,197,66,.7),0 .06em 0 #6b4a0e,0 .12em .3em #000}
+.logo em{font-style:normal;font-size:.62em;letter-spacing:.02em;color:#fff;text-shadow:0 0 .3em #3bf0ff,0 0 .7em rgba(59,240,255,.6),0 .06em 0 #0a5a66;margin-right:.25em;vertical-align:.12em}
+.logo span{color:#fff;text-shadow:0 0 .35em #ff4d6d,0 .06em 0 var(--red)}
+.cab{position:relative;width:min(100%,64vw);padding:3.4vh 2.6vw;border-radius:28px;background:linear-gradient(180deg,#8a0f22,#4a0612 60%,#2b030a);border:6px solid var(--gold);box-shadow:0 0 0 4px #3a2606,0 30px 60px rgba(0,0,0,.6),inset 0 0 40px rgba(0,0,0,.6)}
+.bulbs{position:absolute;display:flex;justify-content:space-around;pointer-events:none}
+.bulbs.t{left:20px;right:20px;top:-3px}.bulbs.b{left:20px;right:20px;bottom:-3px}
+.bulbs.l{top:20px;bottom:20px;left:-3px;flex-direction:column}.bulbs.r{top:20px;bottom:20px;right:-3px;flex-direction:column}
+.bulbs i{width:14px;height:14px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 10px 3px rgba(255,210,90,.85);transform:translate(-50%,-50%);animation:bl 1.2s infinite steps(1)}
+.bulbs.t i,.bulbs.b i{transform:translateY(-50%)}.bulbs.b i{transform:translateY(50%)}
+.bulbs.l i{transform:translateX(-50%)}.bulbs.r i{transform:translateX(50%)}
+.bulbs i:nth-child(odd){animation-delay:.6s}
+@keyframes bl{0%{opacity:1}50%{opacity:.25}}
+.spinning .bulbs i{animation-duration:.24s}.spinning .bulbs i:nth-child(odd){animation-delay:.12s}
+.party .bulbs i{animation:rb .5s infinite linear}
+@keyframes rb{0%{background:#ff3b5c;box-shadow:0 0 12px 4px #ff3b5c}33%{background:#3bf0ff;box-shadow:0 0 12px 4px #3bf0ff}66%{background:#ffe600;box-shadow:0 0 12px 4px #ffe600}}
+.reels{display:grid;grid-template-columns:1fr 1fr;gap:2vw}
+.win{--cell:16vh;box-sizing:content-box;position:relative;height:calc(var(--cell)*3);overflow:hidden;border-radius:16px;background:linear-gradient(180deg,#bdb6a3,#fffdf5 30%,#fff 50%,#fffdf5 70%,#bdb6a3);border:5px solid #2a1a03;box-shadow:inset 0 0 0 3px var(--gold2)}
+.win::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 28%,transparent 72%,rgba(0,0,0,.55))}
+.win::after{content:"";position:absolute;left:-2px;right:-2px;top:calc(var(--cell)*1);height:var(--cell);z-index:3;pointer-events:none;border-block:3px solid rgba(200,16,46,.75)}
+.strip{position:absolute;left:0;right:0;top:0;will-change:transform}
+.cell{height:var(--cell);display:flex;align-items:center;justify-content:center;font-family:"Alfa Slab One",serif;font-size:calc(var(--cell)*.82);line-height:1;color:#1a1207;text-shadow:0 3px 0 rgba(0,0,0,.12)}
+.cell.lit{color:#d4001f;animation:lit .9s infinite alternate}
+@keyframes lit{from{text-shadow:0 0 .05em #fff,0 0 .2em #ffd54a,0 0 .45em #ffb300}to{text-shadow:0 0 .1em #fff,0 0 .45em #ffd54a,0 0 .9em #ff9100;transform:scale(1.06)}}
+.cell.star{color:var(--red);font-size:calc(var(--cell)*.78)}
+.win.hit{animation:hit .5s 2}
+@keyframes hit{50%{box-shadow:inset 0 0 0 3px var(--gold2),0 0 40px 12px rgba(255,220,100,.9)}}
+.res{display:flex;align-items:center;justify-content:center;gap:1.4vw;min-height:9vh}
+.res b{font-family:"Alfa Slab One",serif;font-size:7vh;color:var(--gold);text-shadow:0 0 18px rgba(244,197,66,.6)}
+.res small{font-size:2.6vh;color:var(--dim)}
+.go{font:inherit;font-size:clamp(18px,3.4vh,40px);padding:1.4vh 5vw;border-radius:999px;border:4px solid #fff3c4;cursor:pointer;color:#3a1500;background:linear-gradient(180deg,#ffe58a,#f4c542 50%,#c9901c);box-shadow:0 8px 0 #7a5410,0 14px 30px rgba(0,0,0,.5);transition:transform .08s}
+.go:active{transform:translateY(5px);box-shadow:0 3px 0 #7a5410}
+.go:disabled{filter:grayscale(.7) brightness(.7);cursor:default}
+.go:focus-visible{outline:4px solid #fff;outline-offset:4px}
+.slot{position:relative}
+.pusher{position:absolute;top:50%;width:15vh;height:15vh;z-index:6;opacity:0;pointer-events:none;transition:transform .9s cubic-bezier(.3,1.5,.5,1),opacity .4s}
+.slot.l .pusher{left:-8vh;transform:translate(-80%,-50%) scale(.2) rotate(-40deg)}
+.slot.r .pusher{right:-8vh;transform:translate(80%,-50%) scale(.2) rotate(40deg)}
+.slot.l .pusher svg{transform:scaleX(1)}.slot.r .pusher svg{transform:scaleX(-1)}
+.pusher svg{width:100%;height:100%;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6))}
+.pusher.in{opacity:1;transform:translate(0,-50%) scale(1) rotate(0)!important}
+.pusher.in.up{transform:translate(0,-95%) scale(1.05) rotate(-6deg)!important}
+.pusher.in.down{transform:translate(0,-5%) scale(1.05) rotate(6deg)!important}
+.pusher .bub{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;padding:.5vh 1.2vh;border-radius:12px;background:#fff;color:var(--red);font-size:2.6vh;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.pusher .bub:empty{display:none}
+.res .gag{font-size:3vh;color:#ff8fa3;margin-left:1vw}
+.hint{font-size:13px;color:var(--dim);font-family:system-ui,sans-serif}
+</style>
+<div class="app">
+<main class="stage" id="stage">
+  <div class="logo"><em>NagaiLab</em> BIN<span>GO</span></div>
+  <div class="cab" id="cab">
+    <div class="bulbs t"></div><div class="bulbs b"></div><div class="bulbs l"></div><div class="bulbs r"></div>
+    <div class="reels">
+      <div class="slot l"><div class="win" id="w0"><div class="strip"></div></div><div class="pusher"><svg viewBox="0 0 120 120" aria-hidden="true"><g><circle cx="60" cy="62" r="44" fill="#5a0010"/><circle cx="60" cy="58" r="44" fill="#c8102e"/><g fill="#fff"><rect x="55" y="14" width="10" height="14" rx="2"/><rect x="55" y="88" width="10" height="14" rx="2"/><rect x="16" y="53" width="14" height="10" rx="2"/><rect x="90" y="53" width="14" height="10" rx="2"/></g><circle cx="60" cy="58" r="30" fill="#e8384f" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/><ellipse cx="50" cy="52" rx="5" ry="7" fill="#1a0006"/><ellipse cx="72" cy="52" rx="5" ry="7" fill="#1a0006"/><circle cx="52" cy="49" r="2" fill="#fff"/><circle cx="74" cy="49" r="2" fill="#fff"/><path d="M47 66q14 12 28-2" stroke="#1a0006" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="42" cy="64" rx="5" ry="3" fill="#ff8fa3" opacity=".8"/><ellipse cx="80" cy="64" rx="5" ry="3" fill="#ff8fa3" opacity=".8"/></g><g class="hand"><circle cx="104" cy="40" r="11" fill="#fff" stroke="#bbb" stroke-width="2"/><circle cx="104" cy="80" r="11" fill="#fff" stroke="#bbb" stroke-width="2"/></g></svg><span class="bub"></span></div></div>
+      <div class="slot r"><div class="win" id="w1"><div class="strip"></div></div><div class="pusher"><svg viewBox="0 0 120 120" aria-hidden="true"><g><circle cx="60" cy="62" r="44" fill="#5a0010"/><circle cx="60" cy="58" r="44" fill="#c8102e"/><g fill="#fff"><rect x="55" y="14" width="10" height="14" rx="2"/><rect x="55" y="88" width="10" height="14" rx="2"/><rect x="16" y="53" width="14" height="10" rx="2"/><rect x="90" y="53" width="14" height="10" rx="2"/></g><circle cx="60" cy="58" r="30" fill="#e8384f" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/><ellipse cx="50" cy="52" rx="5" ry="7" fill="#1a0006"/><ellipse cx="72" cy="52" rx="5" ry="7" fill="#1a0006"/><circle cx="52" cy="49" r="2" fill="#fff"/><circle cx="74" cy="49" r="2" fill="#fff"/><path d="M47 66q14 12 28-2" stroke="#1a0006" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="42" cy="64" rx="5" ry="3" fill="#ff8fa3" opacity=".8"/><ellipse cx="80" cy="64" rx="5" ry="3" fill="#ff8fa3" opacity=".8"/></g><g class="hand"><circle cx="104" cy="40" r="11" fill="#fff" stroke="#bbb" stroke-width="2"/><circle cx="104" cy="80" r="11" fill="#fff" stroke="#bbb" stroke-width="2"/></g></svg><span class="bub"></span></div></div>
+    </div>
+  </div>
+  <div class="res" id="res"><small>ボタンかスペースキーで抽選スタート</small></div>
+  <button class="go" id="go">スタート</button>
+  <div class="hint">Space / Enter：抽選　F：全画面　M：音　Z：取り消し</div>
+</main>
+
+<style>
+.side{display:flex;flex-direction:column;gap:1vh;padding:2vh 1.2vw;border-radius:22px;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.6));border:3px solid var(--gold2);box-shadow:inset 0 0 30px rgba(0,0,0,.5);overflow:hidden}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.top h2{margin:0;font-size:2.4vh;color:var(--gold);font-weight:400}
+.cnt{font-family:"Alfa Slab One",serif;font-size:2.4vh}
+.last{display:flex;align-items:center;justify-content:center;gap:1vw;height:9vh;border-radius:14px;background:radial-gradient(circle,#1d1d1d,#000);border:2px solid #3a2a08}
+.last .ball{width:9vh;height:9vh}
+.last .ball b{font-size:4vh}
+.recent{display:flex;gap:.5vw;justify-content:center;flex-wrap:wrap;min-height:5vh}
+.ball{position:relative;display:grid;place-items:center;width:4.6vh;height:4.6vh;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f1e6c8 45%,#b49a5c);box-shadow:0 3px 6px rgba(0,0,0,.6);color:#1a1207;font-family:"Alfa Slab One",serif}
+.ball b{font-size:2vh;font-weight:400}
+.mwrap{display:flex;align-items:center;gap:1vw;padding:.8vh .8vw;border-radius:12px;background:rgba(200,16,46,.18);border:1px solid rgba(200,16,46,.6)}
+.mt{flex:1;font-size:2vh;line-height:1.3;color:#ffb3c0}
+.mini{display:grid;grid-template-columns:repeat(5,2.9vh);grid-auto-rows:2.9vh;gap:2px;padding:4px;border-radius:6px;background:#fffdf5}
+.mini div{display:grid;place-items:center;border-radius:3px;background:#efe7d1;font-family:"Alfa Slab One",serif;font-size:1.5vh;color:#3a1500}
+.mini .hd{background:var(--red);color:#fff}
+.mini .fr{background:#d8ccab;font-size:.9vh;color:#7a6a45}
+.mini .op{background:var(--gold);box-shadow:inset 0 0 0 2px #a8771c}
+.mini .op.nw{animation:pl .7s infinite alternate}
+.board{flex:1;grid-auto-rows:minmax(0,1fr);overflow:hidden;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.35vh .4vw;min-height:0}
+.board .h{display:grid;place-items:center;font-family:"Alfa Slab One",serif;font-size:2.4vh;color:var(--gold);text-shadow:0 0 10px rgba(244,197,66,.5)}
+.board .n{display:grid;place-items:center;border-radius:5px;font-family:"Alfa Slab One",serif;font-size:1.9vh;color:rgba(255,247,224,.28);background:rgba(255,255,255,.04);transition:all .4s}
+.board .n.on{color:#2a1500;background:linear-gradient(180deg,#ffe58a,#e0a92c);box-shadow:0 0 10px rgba(244,197,66,.7)}
+.board .n.new{animation:nw 1s 3}
+@keyframes nw{50%{background:#fff;box-shadow:0 0 22px 6px #fff}}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button{flex:1;white-space:nowrap;font:13px system-ui,sans-serif;min-height:36px;padding:6px 3px;border-radius:8px;border:1px solid var(--gold2);background:rgba(0,0,0,.4);color:var(--ink);cursor:pointer}
+.tools button:hover{background:rgba(244,197,66,.18)}
+.tools button:focus-visible{outline:2px solid var(--gold)}
+</style>
+<aside class="side">
+  <div class="top"><h2>当たった番号</h2><span class="cnt" id="cnt">0 / 75</span></div>
+  <div class="last" id="last"><span class="hint">まだありません</span></div>
+  <div class="recent" id="recent"></div>
+  <div class="mwrap"><div class="mt">チャンスで開けていいマス</div><div class="mini" id="mini"></div></div>
+  <div class="board" id="board"></div>
+  <div class="tools">
+    <button id="undo" title="取り消し（Z）">↶ 戻す</button>
+    <button id="snd" title="効果音（M）">🔊 音</button>
+    <button id="bgmBtn">♪ BGM</button>
+    <button id="fs">⛶ 全画面</button>
+    <button id="cfg">⚙ 設定</button>
+  </div>
+</aside>
+</div>
+
+<style>
+.ov{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.72);backdrop-filter:blur(3px)}
+.ov.show{display:flex}
+.chance{max-width:min(92vw,1100px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:2.4vh}
+.ch-title{font-size:clamp(36px,9vh,120px);line-height:1.05;color:#fff;text-shadow:0 0 .2em #ff3b5c,0 0 .5em #ff3b5c,0 .06em 0 var(--red);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.ch-title.roll{animation:none;color:var(--gold);text-shadow:0 0 .3em rgba(244,197,66,.8)}
+@keyframes pop{0%{transform:scale(.2) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
+.ch-sub{font-size:clamp(18px,3.6vh,44px);color:var(--gold);min-height:1.3em}
+.card{display:grid;grid-template-columns:repeat(5,9vh);grid-auto-rows:9vh;gap:6px;padding:12px;border-radius:14px;background:#fffdf5;box-shadow:0 20px 50px rgba(0,0,0,.7)}
+.card div{display:grid;place-items:center;border-radius:6px;background:#efe7d1;color:#7a6a45;font-family:"Alfa Slab One",serif;font-size:2.4vh}
+.card .hd{background:var(--red);color:#fff;font-size:4.4vh}
+.card .free{background:#d8ccab;font-size:1.8vh}
+.card .cand{background:#ffe9a8;box-shadow:inset 0 0 0 3px #e0a92c}
+.card .spot{background:#fff;box-shadow:0 0 22px 8px var(--gold),inset 0 0 0 4px var(--red);transform:scale(1.08)}
+.card .hl{background:var(--gold);color:#3a1500;animation:pl .7s infinite alternate;font-size:4vh}
+@keyframes pl{to{background:#fff;box-shadow:0 0 24px 6px var(--gold)}}
+.ch-close{margin-top:1vh}
+.dlg{width:min(92vw,440px);padding:24px;border-radius:16px;background:#14251b;border:2px solid var(--gold2);font-family:system-ui,sans-serif;display:flex;flex-direction:column;gap:14px}
+.dlg h3{margin:0;font-family:"Dela Gothic One",sans-serif;font-weight:400;color:var(--gold)}
+.dlg label{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dlg select,.dlg input{font:16px system-ui;padding:8px;border-radius:8px;border:1px solid var(--gold2);background:#0b1a12;color:var(--ink);width:8em}
+.dlg .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.dlg button{font:15px system-ui;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--gold2);background:#0b1a12;color:var(--ink);cursor:pointer}
+.dlg button.pri{background:var(--gold);color:#2a1500;border-color:var(--gold)}
+.dlg button.dng{background:var(--red);border-color:var(--red)}
+.dlg p{margin:0;color:var(--dim);font-size:14px}
+#big{position:fixed;z-index:25;transform:translate(-50%,-50%);display:none;flex-direction:column;align-items:center;pointer-events:none;line-height:.9}
+#big.show{display:flex}
+#big small,#big b,.fly{font-family:"Alfa Slab One",serif;font-weight:400;color:#ffe58a;text-shadow:0 0 .08em #fff,0 0 .25em #f4c542,0 0 .6em #ff9100,0 .05em 0 #7a5410}
+#big small{font-size:12vh}
+#big b{font-size:44vh}
+#dim{position:fixed;inset:0;z-index:24;pointer-events:none;background:radial-gradient(circle at 35% 50%,rgba(0,0,0,.55),rgba(0,0,0,.85));opacity:0;transition:opacity .5s}
+#dim.on{opacity:1}
+.fly{position:fixed;z-index:26;pointer-events:none;line-height:1;transform-origin:center}
+#cut{position:fixed;inset:0;z-index:28;pointer-events:none;display:none}
+#cut.on{display:block}
+#cut svg{width:100%;height:100%}
+#cut .fl{animation:cfl .35s ease-out forwards}
+@keyframes cfl{from{opacity:.9}to{opacity:0}}
+#cut .slide{animation:cin .42s cubic-bezier(.2,.9,.3,1) both,csh .09s .42s 8 alternate}
+#cut .red{animation:cin .34s cubic-bezier(.2,.9,.3,1) both}
+@keyframes cin{from{transform:translateX(-1900px)}to{transform:none}}
+@keyframes csh{to{transform:translate(6px,-4px)}}
+#cut .txt{transform-box:fill-box;transform-origin:center;animation:ctx .3s .18s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes ctx{from{transform:scale(3) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+#cut .rn{position:absolute;display:flex;align-items:center;white-space:nowrap;transform:rotate(-9deg);filter:drop-shadow(.06em .08em 0 #000)}
+#cut .r1{top:9vh;left:50%;translate:-50% 0;font-size:min(8.6vw,13vh)}
+#cut .r2{bottom:9vh;left:38%;translate:-50% 0;font-size:min(5vw,7.5vh)}
+#cut .rn i{font-style:normal;display:inline-block;line-height:1;padding:.08em .1em .12em;margin:0 -.03em;border:.045em solid #000;animation:rpop .28s cubic-bezier(.2,1.7,.4,1) both}
+#cut .rn i.sp{background:none!important;border:0;width:.3em}
+@keyframes rpop{from{transform:scale(2.6) rotate(0);opacity:0}}
+#cut.out .rn{animation:cfo .2s forwards}
+#cut.out .slide,#cut.out .red{animation:cout .4s ease-in forwards}
+#cut.out .txt{animation:cfo .2s forwards}
+@keyframes cout{to{transform:translateX(1900px)}}
+@keyframes cfo{to{opacity:0}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
+</style>
+<div class="ov" id="chOv">
+  <div class="chance">
+    <div class="ch-title" id="chTitle">チャンス！</div>
+    <div class="ch-sub" id="chSub"></div>
+    <div class="card" id="card"></div>
+    <button class="go ch-close" id="chClose">OK！次へ</button>
+  </div>
+</div>
+<div class="ov" id="cfgOv">
+  <div class="dlg" id="cfgForm">
+    <h3>設定</h3>
+    <label>最大の番号 <select id="maxSel"><option value="75">1〜75</option><option value="90">1〜90</option><option value="99">1〜99</option></select></label>
+    <label>チャンス確率（%） <input id="rateIn" type="number" min="0" max="100" step="1"></label>
+    <label>ずらし演出の確率（%） <input id="nudgeIn" type="number" min="0" max="100" step="1"></label>
+    <label>BGMの音量 <input id="bgmVol" type="range" min="0" max="100" step="5"></label>
+    <label>BGMのファイル <input id="bgmFile" type="file" accept="audio/*" style="width:12em;font-size:13px"></label>
+    <p id="bgmInfo">BGMを読み込み中…</p>
+    <p>別の曲にしたいときは音楽ファイルを選んでください（このブラウザに保存されます）。<button type="button" id="bgmReset" style="min-height:32px;padding:4px 10px;margin-left:6px">標準のBGMに戻す</button></p>
+    <p>最大の番号を変えると、ゲームは最初からになります。</p>
+    <div class="row">
+      <button type="button" class="dng" id="resetBtn">ゲームをリセット</button>
+      <button type="button" id="cfgCancel">閉じる</button>
+      <button type="button" class="pri" id="cfgSave">保存</button>
+    </div>
+  </div>
+</div>
+<div class="ov" id="cfmOv">
+  <div class="dlg">
+    <h3>リセットしますか？</h3>
+    <p>出た番号の記録がすべて消えます。</p>
+    <div class="row"><button id="cfmNo">やめる</button><button class="dng" id="cfmYes">リセットする</button></div>
+  </div>
+</div>
+<div id="cut"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><clipPath id="bandClip"><polygon id="bandIn"/></clipPath></defs>
+<rect class="fl" width="1600" height="900" fill="#fff"/>
+<g class="red"><polygon points="-300,100 1900,300 1900,840 -300,780" fill="#0a0a0a" opacity=".93" transform="rotate(-4 800 450)"/><polygon points="-300,170 1900,380 1900,430 -300,215" fill="#c8102e"/><polygon points="-300,720 1900,560 1900,585 -300,750" fill="#c8102e"/></g>
+<g class="slide"><g transform="rotate(-9 800 450)">
+  <g id="shards" fill="#fff"></g>
+  <polygon id="bandOut" fill="#fff"/>
+  <polygon id="bandEdge" fill="#000"/>
+  <g clip-path="url(#bandClip)">
+    <rect x="-400" y="200" width="2400" height="500" fill="#c8102e"/>
+    <circle cx="850" cy="450" r="610" fill="none" stroke="#fff" stroke-width="46" stroke-dasharray="90 70"/>
+    <circle cx="850" cy="450" r="470" fill="#e8384f"/>
+    <circle cx="850" cy="450" r="470" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="26 22"/>
+    <g stroke="#120006" stroke-linejoin="round">
+      <ellipse cx="660" cy="470" rx="135" ry="78" fill="#fff" stroke-width="16"/>
+      <ellipse cx="1050" cy="470" rx="135" ry="78" fill="#fff" stroke-width="16"/>
+    </g>
+    <circle cx="718" cy="478" r="44" fill="#120006"/><circle cx="1108" cy="478" r="44" fill="#120006"/>
+    <circle cx="704" cy="462" r="12" fill="#fff"/><circle cx="1094" cy="462" r="12" fill="#fff"/>
+    <path d="M510 455 Q660 360 810 430 L800 395 Q660 330 505 420Z" fill="#120006"/>
+    <path d="M900 430 Q1050 360 1200 455 L1205 420 Q1050 330 910 395Z" fill="#120006"/>
+    <path d="M500 350 L790 400 L780 370 L505 318Z" fill="#120006"/>
+    <path d="M920 400 L1210 350 L1205 318 L930 370Z" fill="#120006"/>
+    <ellipse cx="560" cy="585" rx="60" ry="22" fill="#ff8fa3" opacity=".8"/><ellipse cx="1150" cy="585" rx="60" ry="22" fill="#ff8fa3" opacity=".8"/>
+  </g>
+</g></g>
+
+</svg><div class="rn r1" id="rn1"></div><div class="rn r2" id="rn2"></div></div>
+<div id="dim"></div><div id="big"></div>
+<canvas id="fx"></canvas>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='casino-bingo-v1';
+let S={max:75,rate:5,nudge:15,bgmVol:40,drawn:[],log:[]};
+try{const t=JSON.parse(localStorage.getItem(KEY));if(t&&Array.isArray(t.drawn))S=Object.assign(S,t)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let busy=false,muted=false,forceChance=false,forceNudge=false;
+
+/* ---------- sound ---------- */
+let ac=null;
+/* ---------- BGM ----------
+   標準：bgm/intro を1回 → bgm/loop を継ぎ目なくループ（Web Audioで正確につなぐ）
+   設定でファイルを選んだ場合はそちらを優先（ブラウザに保存） */
+let bgmOn=true,duck=1,bgmG=null,bgmNodes=[],bgmPlaying=false,bgmStarted=false,BG={intro:null,loop:null,name:''};
+const ensureAc=()=>{if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&!bgmG){bgmG=ac.createGain();bgmG.gain.value=S.bgmVol/100;bgmG.connect(ac.destination)}return ac};
+const bgmVolSet=()=>{if(bgmG)bgmG.gain.setTargetAtTime(Math.max(0,Math.min(1,S.bgmVol/100*duck)),ac.currentTime,.25)};
+const bgmDuck=v=>{duck=v;bgmVolSet()};          // 演出中はBGMを少し下げる
+const whole=b=>({buf:b,start:0,end:b.duration});
+function trim(b){                                // mp3の前後に入る無音の詰め物を除く
+  const d=b.getChannelData(0),th=1e-4;let a=0,z=d.length-1;while(a<z&&Math.abs(d[a])<th)a++;while(z>a&&Math.abs(d[z])<th)z--;
+  return{buf:b,start:a/b.sampleRate,end:(z+1)/b.sampleRate}}
+function bgmStart(skipIntro){
+  if(!bgmOn||muted||!ac||!BG.loop||bgmPlaying)return;
+  let t=ac.currentTime+.08;
+  if(BG.intro&&!skipIntro){const s=ac.createBufferSource(),I=BG.intro;s.buffer=I.buf;s.connect(bgmG);s.start(t,I.start,I.end-I.start);bgmNodes.push(s);t+=I.end-I.start}
+  const L=BG.loop,l=ac.createBufferSource();l.buffer=L.buf;l.loop=true;l.loopStart=L.start;l.loopEnd=L.end;l.connect(bgmG);l.start(t,L.start);bgmNodes.push(l);
+  bgmPlaying=true;bgmStarted=true;
+}
+function bgmStop(){bgmNodes.forEach(n=>{try{n.stop()}catch(e){}});bgmNodes=[];bgmPlaying=false}
+const decode=ab=>new Promise((ok,ng)=>{try{const p=ac.decodeAudioData(ab,ok,ng);if(p&&p.catch)p.catch(ng)}catch(e){ng(e)}});
+function bgmInfo(m){const i=document.getElementById('bgmInfo');if(i)i.textContent=m||(BG.loop?'再生するBGM：'+BG.name:'BGMはまだありません')}
+async function loadDefault(){
+  const ex=[];if(document.createElement('audio').canPlayType('audio/ogg; codecs="vorbis"'))ex.push('ogg');ex.push('mp3');
+  for(const e of ex){try{
+    const [i,l]=await Promise.all(['intro','loop'].map(n=>fetch(`bgm/${n}.${e}`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(decode)));
+    BG={intro:e==='mp3'?trim(i):whole(i),loop:e==='mp3'?trim(l):whole(l),name:'second dealing（イントロ→ループ）'};return true}catch(err){}}
+  return false}
+async function useFile(blob,name){try{const b=await decode(await blob.arrayBuffer());bgmStop();BG={intro:null,loop:trim(b),name};bgmStarted=false;bgmInfo();bgmStart()}catch(e){bgmInfo('このファイルは再生できませんでした')}}
+function idb(){return new Promise((ok,ng)=>{try{const r=indexedDB.open('nagai-bingo',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=ng}catch(e){ng(e)}})}
+async function idbGet(){try{const d=await idb();return await new Promise(ok=>{const q=d.transaction('f').objectStore('f').get('bgm');q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}catch(e){return null}}
+async function idbPut(v){try{const d=await idb();d.transaction('f','readwrite').objectStore('f').put(v,'bgm')}catch(e){}}
+ensureAc();
+idbGet().then(v=>v&&v.blob?useFile(v.blob,v.name):loadDefault().then(()=>{bgmInfo();bgmStart()}));
+const audio=()=>{ensureAc();if(ac&&ac.state==='suspended')ac.resume().catch(()=>{});bgmStart(bgmStarted);return ac};
+function tone(f,d,type='square',vol=.06,when=0){if(muted||!ac)return;const t=ac.currentTime+when,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}
+const tick=()=>tone(1800,.03,'square',.025);
+const ding=()=>{tone(880,.25,'triangle',.12);tone(1320,.4,'triangle',.1,.08)};
+const fanfare=()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.22,'sawtooth',.05,i*.11));
+const boing=()=>{if(muted||!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(520,t+.15);o.frequency.exponentialRampToValueAtTime(240,t+.35);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.45)};
+const slide=dir=>{if(muted||!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(dir>0?300:900,t);o.frequency.exponentialRampToValueAtTime(dir>0?900:300,t+.4);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.5)};
+const rf=(lo,hi)=>lo+Math.random()*(hi-lo);
+const suck=()=>{if(muted||!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(1200,t);o.frequency.exponentialRampToValueAtTime(150,t+1.3);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.12,t+.9);g.gain.exponentialRampToValueAtTime(.001,t+1.4);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.45)};
+const pop=()=>{tone(1568,.12,'triangle',.12);tone(2093,.25,'triangle',.1,.06)};
+const slash=()=>{if(muted||!ac)return;const t=ac.currentTime,n=ac.sampleRate*.4,buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+  const src=ac.createBufferSource(),bp=ac.createBiquadFilter(),g=ac.createGain();src.buffer=buf;bp.type='bandpass';bp.Q.value=2;bp.frequency.setValueAtTime(5000,t);bp.frequency.exponentialRampToValueAtTime(700,t+.3);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.38);src.connect(bp).connect(g).connect(ac.destination);src.start(t);
+  tone(2637,.5,'sine',.08,.05);tone(3951,.4,'sine',.05,.07);tone(110,.35,'sawtooth',.1,.02)};
+function torn(y0,y1,amp){                  // 破れた紙のようなギザギザの帯
+  const j=()=>{let r=(Math.random()-.5)*amp;if(Math.random()<.18)r+=(Math.random()<.5?-1:1)*amp*1.9;return r};
+  const top=[],bot=[];for(let x=-500;x<=2100;x+=30+Math.random()*90)top.push(`${x|0},${(y0+j())|0}`);
+  for(let x=2100;x>=-500;x-=30+Math.random()*90)bot.push(`${x|0},${(y1+j())|0}`);return top.concat(bot).join(' ')}
+function ransom(el,str,base){                // 1文字ずつ箱に入った切り貼り文字
+  const F=['"Dela Gothic One"','"Reggae One"','"Mochiy Pop One"'],P=[['#fff','#000'],['#000','#fff'],['#c8102e','#fff'],['#fff','#c8102e'],['#ffe600','#000']];
+  let prev=-1;el.innerHTML=[...str].map((ch,i)=>{
+    if(ch===' ')return'<i class="sp"></i>';
+    let k;do{k=rnd(P.length)}while(k===prev);prev=k;
+    const sz=(.74+Math.random()*.56).toFixed(2),r=(Math.random()*28-14).toFixed(1),y=(Math.random()*.16-.08).toFixed(2);
+    return `<i style="background:${P[k][0]};color:${P[k][1]};font-family:${F[rnd(3)]},sans-serif;font-size:${sz}em;translate:0 ${y}em;rotate:${r}deg;animation-delay:${base+i*85}ms">${esc(ch)}</i>`}).join('')}
+async function cutIn(l1='ちょっと待ったァ!!',l2='その数字、ズラすぜ！',hold=1500){
+  bgmDuck(.35);setTimeout(()=>bgmDuck(1),hold+600);
+  ransom($('rn1'),l1,180);ransom($('rn2'),l2,520);
+  $('bandOut').setAttribute('points',torn(272,628,34));
+  $('bandEdge').setAttribute('points',torn(292,608,14));
+  $('bandIn').setAttribute('points',torn(300,600,16));
+  let sh='';for(let i=0;i<9;i++){const x=Math.random()*1600,y=Math.random()<.5?200+Math.random()*60:640+Math.random()*60,w=60+Math.random()*160;sh+=`<polygon points="${x|0},${y|0} ${(x+w)|0},${(y-8-Math.random()*20)|0} ${(x+w*.6)|0},${(y+6)|0}"/>`}
+  $('shards').innerHTML=sh;
+  const c=$('cut');c.className='';void c.offsetWidth;c.className='on';slash();
+  await wait(hold);c.classList.add('out');await wait(450);c.className='';
+}
+const rollTick=()=>tone(600+Math.random()*400,.05,'square',.03);
+
+/* ---------- bulbs ---------- */
+document.querySelectorAll('.bulbs').forEach(b=>{const n=b.classList.contains('t')||b.classList.contains('b')?16:7;b.innerHTML='<i></i>'.repeat(n)});
+
+/* ---------- reels ---------- */
+const letter=n=>S.max===75?'BINGO'[Math.min(4,Math.floor((n-1)/15))]:'';
+const maxTens=()=>Math.floor(S.max/10);
+class Reel{
+  constructor(win,kind){this.win=win;this.strip=win.querySelector('.strip');this.kind=kind;this.cur='0'}
+  rnd(){return String(this.kind==='t'?Math.floor(Math.random()*(maxTens()+1)):Math.floor(Math.random()*10))}
+  light(){const c=this.strip.children[1];if(c)c.classList.add('lit')}
+  flash(){this.win.classList.remove('hit');void this.win.offsetWidth;this.win.classList.add('hit')}
+  async nudge(arr,D,dir,target){
+    const p=this.win.parentElement.querySelector('.pusher'),bub=p.querySelector('.bub');
+    await wait(rf(1200,2000));
+    await cutIn(undefined,undefined,3000);  // 画面を割って割り込むカットイン（3秒見せる）
+    await wait(600);
+    bub.textContent='へへっ';p.className='pusher in';boing();
+    await wait(1800);
+    const h=this.h(),move=(from,to,dur,ease,shake)=>new Promise(ok=>{const t0=performance.now();
+      const f=now=>{const s=Math.min(1,(now-t0)/dur),x=from+(to-from)*ease(s),j=shake&&s<1?Math.sin(now/28)*.025:0;
+        this.strip.style.transform=`translateY(${-(D+dir*(x+j))*h}px)`;if(s<1)requestAnimationFrame(f);else ok()};requestAnimationFrame(f)});
+    // ぐぬぬ…と少しだけ押し込む（ためる）
+    bub.textContent='ぐぬぬ…';p.classList.add(dir>0?'up':'down');
+    await move(0,.22,1600,s=>s*s*(3-2*s),true);
+    await wait(400);
+    // えいっ！で残りを押し切る（少し行き過ぎて戻る）
+    this.strip.children[D+1].classList.remove('lit');
+    bub.textContent=dir>0?'えいっ↑':'えいっ↓';slide(dir);
+    await move(.22,1,1300,s=>{const c=1.7;return 1+(c+1)*Math.pow(s-1,3)+c*Math.pow(s-1,2)});
+    this.show(target,arr[D+dir],arr[D+2+dir]);this.light();this.flash();ding();
+    bub.textContent='ニヤッ';p.classList.remove('up','down');
+    await wait(2200);p.className='pusher';bub.textContent='';
+  }
+  h(){const c=this.strip.firstElementChild;return c?c.getBoundingClientRect().height:this.win.clientHeight/3}
+  cells(arr){this.strip.innerHTML=arr.map(s=>`<div class="cell${s==='★'?' star':''}">${this.kind==='t'&&s==='0'?'':s}</div>`).join('')}   // 十の位の0は空白
+  show(sym,up,down){this.cur=sym;this.cells([up??this.rnd(),sym,down??this.rnd()]);this.strip.style.transform='translateY(0)';this.strip.style.filter=''}
+  // 回転は4段階：高速 → 減速 → ゆっくり回り続ける → 最後にじわっと止まる
+  spin(target,P,nud){
+    const v=26,ta0=.35,{Ta,Tb1,vs,Dd,k}=P;let Tc=P.Tc;
+    const dA=v*(Ta-ta0/2),dB=vs*Tb1+(v-vs)*Tb1/3;
+    const tot=dA+dB+vs*Tc+Dd,D=Math.ceil(tot);Tc+=(D-tot)/vs;   // ちょうどコマの位置で止まるよう調整
+    const dC=vs*Tc,Td=Dd*k/vs,t2=Ta+Tb1,t3=t2+Tc,T=t3+Td;
+    const arr=[this.rnd(),this.cur];for(let i=2;i<=D;i++)arr.push(this.rnd());
+    arr.push(nud?nud.fake:target,this.rnd(),this.rnd());   // index D+1 is centred when x = D
+    if(nud)arr[D+1+nud.dir]=target;                        // 本当の数字はとなりのコマに置いておく
+    this.cells(arr);
+    return new Promise(res=>{
+      const t0=performance.now();let last=0;
+      const step=now=>{
+        if(this.cancel){this.cancel=false;this.show(this.cur);res();return}   // チャンスの割り込みで回転を打ち切る
+        const t=(now-t0)/1000,h=this.h();let x,vel;
+        if(t<ta0){x=v*t*t/(2*ta0);vel=v*t/ta0}
+        else if(t<Ta){x=v*ta0/2+v*(t-ta0);vel=v}
+        else if(t<t2){const u=(t-Ta)/Tb1;x=dA+vs*(t-Ta)+(v-vs)*Tb1*(1-Math.pow(1-u,3))/3;vel=vs+(v-vs)*(1-u)*(1-u)}
+        else if(t<t3){x=dA+dB+vs*(t-t2);vel=vs}
+        else{const s=Math.min(1,(t-t3)/Td);x=dA+dB+dC+Dd*(1-Math.pow(1-s,k));vel=vs*Math.pow(1-s,k-1)}
+        if(Math.floor(x)!==last){last=Math.floor(x);tick()}
+        this.strip.style.transform=`translateY(${-x*h}px)`;
+        this.strip.style.filter=vel>4?`blur(${(vel/v*3).toFixed(1)}px)`:'';
+        if(t<T)requestAnimationFrame(step);
+        else{
+          this.strip.style.transform=`translateY(${-D*h}px)`;this.strip.style.filter='';ding();
+          if(!nud){this.show(target,arr[D],arr[D+2]);this.light();this.flash();res();return}
+          this.cur=nud.fake;this.strip.children[D+1].classList.add('lit');this.flash();
+          this.pend=()=>this.nudge(arr,D,nud.dir,target);res();   // ずらしは2桁そろってから
+        }
+      };
+      requestAnimationFrame(step);
+    });
+  }
+}
+const R=[new Reel($('w0'),'t'),new Reel($('w1'),'o')];
+
+/* ---------- side panel ---------- */
+function renderBoard(flash){
+  const b=$('board');let h='';
+  if(S.max===75){
+    h='BINGO'.split('').map(c=>`<div class="h">${c}</div>`).join('');
+    for(let r=0;r<15;r++)for(let c=0;c<5;c++){const n=c*15+r+1;h+=`<div data-n="${n}" class="n${S.drawn.includes(n)?' on':''}${n===flash?' new':''}">${n}</div>`}
+    b.style.gridTemplateColumns='repeat(5,minmax(0,1fr))';
+  }else{
+    const cols=S.max>90?10:9;
+    for(let n=1;n<=S.max;n++)h+=`<div data-n="${n}" class="n${S.drawn.includes(n)?' on':''}${n===flash?' new':''}">${n}</div>`;
+    b.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
+  }
+  b.innerHTML=h;
+  $('cnt').textContent=`${S.drawn.length} / ${S.max}`;
+  const ball=e=>`<div class="ball"><b>${e.n}</b></div>`;
+  const nums=S.log.filter(e=>e.t==='n'),L=nums[nums.length-1];
+  $('last').innerHTML=L?ball(L)+`<span style="font-size:3vh">${letter(L.n)?letter(L.n)+' - '+L.n:'No.'+L.n}</span>`:'<span class="hint">まだありません</span>';
+  $('recent').innerHTML=nums.slice(-8,-1).reverse().map(ball).join('');
+  // チャンスで開けていいマス（★の数字＝何回目のチャンスか）
+  const ch=S.log.filter(e=>e.t==='c'&&e.cell),lastC=S.log.length&&S.log[S.log.length-1].t==='c'?S.log[S.log.length-1]:null,mark={};
+  ch.forEach((e,i)=>mark[e.cell[0]*5+e.cell[1]]={no:i+1,nw:e===lastC});
+  let m=COLS.split('').map(c=>`<div class="hd">${c}</div>`).join('');
+  for(let i=0;i<25;i++){const k=mark[i];m+=i===12?'<div class="fr">FREE</div>':k?`<div class="op${k.nw?' nw':''}">${k.no}</div>`:'<div></div>'}
+  $('mini').innerHTML=m;
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const two=n=>String(n).padStart(2,'0');
+
+/* ---------- chance ---------- */
+const COLS='BINGO';
+// チャンスの種類＝ルーレットの範囲。最後は必ずルーレットで「開けるマス」を1つに決める
+const ALL=[...Array(25).keys()].filter(i=>i!==12).map(i=>[Math.floor(i/5),i%5]);
+const CHANCES=[
+  {name:'ルーレットチャンス！',w:34,make:()=>({cells:ALL,area:'24マスの中から'})},
+  {name:'四隅チャンス！',w:18,make:()=>({cells:[[0,0],[0,4],[4,0],[4,4]],area:'四隅の中から'})},
+  {name:'タテ列チャンス！',w:16,make:()=>{const c=rnd(5);return{cells:[0,1,2,3,4].filter(r=>!(r===2&&c===2)).map(r=>[r,c]),area:`${COLS[c]}列の中から`}}},
+  {name:'ヨコ列チャンス！',w:16,make:()=>{const r=rnd(5);return{cells:[0,1,2,3,4].filter(c=>!(r===2&&c===2)).map(c=>[r,c]),area:`上から${r+1}段目の中から`}}},
+  {name:'ナナメチャンス！',w:16,make:()=>({cells:[0,1,3,4].flatMap(i=>[[i,i],[i,4-i]]),area:'ナナメのラインの中から'})},
+];
+const rnd=n=>Math.floor(Math.random()*n);
+function pickChance(){let t=CHANCES.reduce((a,c)=>a+c.w,0),x=Math.random()*t;for(const c of CHANCES){if((x-=c.w)<0)return c}return CHANCES[0]}
+const cardCell=([r,c])=>$('card').children[5+r*5+c];
+function drawCard(cands){
+  const on=new Set(cands.map(([r,c])=>r*5+c));let h=COLS.split('').map(c=>`<div class="hd">${c}</div>`).join('');
+  for(let i=0;i<25;i++)h+=i===12?'<div class="free">FREE</div>':`<div class="${on.has(i)?'cand':''}"></div>`;
+  $('card').innerHTML=h;
+}
+const cellName=([r,c])=>`${COLS[c]}列・上から${r+1}番目`;
+async function runChance(){
+  const taken=new Set(S.log.filter(e=>e.t==='c'&&e.cell).map(e=>e.cell[0]*5+e.cell[1]));
+  let ch,res;for(let i=0;i<40;i++){ch=pickChance();res=ch.make();res.cells=res.cells.filter(([r,c])=>!taken.has(r*5+c));if(res.cells.length)break}
+  if(!res.cells.length){ch=CHANCES[0];res=ch.make();res.cells=res.cells.filter(([r,c])=>!taken.has(r*5+c))}
+  const goal=res.cells[rnd(res.cells.length)];
+  $('stage').classList.add('party');fanfare();burst(220);
+  const T=$('chTitle'),sub=$('chSub');
+  $('chOv').classList.add('show');$('chClose').style.visibility='hidden';
+  T.classList.add('roll');sub.textContent='どのチャンスかな…？';drawCard([]);
+  let delay=140;
+  while(delay<760){T.textContent=CHANCES[rnd(CHANCES.length)].name;rollTick();await wait(delay);delay*=1.09}
+  T.classList.remove('roll');T.textContent=ch.name;
+  T.style.animation='none';void T.offsetWidth;T.style.animation='';
+  fanfare();burst(160);
+  sub.textContent=`${res.area}ルーレットで1マス決定！`;drawCard(res.cells);
+  await wait(1600);
+  // マスのルーレット：ランダムに光が飛び、だんだん遅くなって止まる
+  let cur=-1,d=170;const n=res.cells.length,gi=res.cells.findIndex(x=>x[0]===goal[0]&&x[1]===goal[1]);
+  while(true){
+    let k;if(d>=1000)k=gi;else{do{k=rnd(n)}while(n>1&&k===cur)}
+    if(cur>=0)cardCell(res.cells[cur]).className='cand';
+    cur=k;const el=cardCell(res.cells[k]);el.className='spot';rollTick();
+    if(d>=1000)break;await wait(d);d*=1.08;
+  }
+  await wait(900);
+  const el=cardCell(goal);el.className='hl';el.textContent='★';ding();fanfare();
+  const r=el.getBoundingClientRect();burst(140,r.left+r.width/2,r.top+r.height/2);
+  sub.textContent=`${cellName(goal)}のマスを開けてOK！`;
+  $('chClose').style.visibility='visible';$('chClose').focus();
+  S.log.push({t:'c',name:ch.name.replace('！',''),sub:cellName(goal),cell:goal});save();renderBoard();
+}
+function closeChance(){$('chOv').classList.remove('show');$('stage').classList.remove('party');$('res').innerHTML='<small>チャンス終了！次の抽選へ</small>';busy=false;$('go').disabled=false;$('go').focus()}
+
+/* ---------- draw ---------- */
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function bigShow(n){
+  bgmDuck(.45);
+  const el=$('big'),st=$('stage').getBoundingClientRect();
+  el.innerHTML=(letter(n)?`<small>${letter(n)}</small>`:'')+`<b>${n}</b>`;
+  el.style.left=(st.left+st.width/2)+'px';el.style.top=(st.top+st.height/2)+'px';el.className='show';$('dim').classList.add('on');
+  fanfare();burst(120,st.left+st.width/2,st.top+st.height/2);
+  await el.animate([{transform:'translate(-50%,-50%) scale(.1)',opacity:0},{transform:'translate(-50%,-50%) scale(1.15)',opacity:1,offset:.65},{transform:'translate(-50%,-50%) scale(1)',opacity:1}],{duration:800,easing:'ease-out',fill:'forwards'}).finished;
+  await wait(1800);                       // どでかく見せる時間
+  const num=el.querySelector('b'),b=num.getBoundingClientRect(),cell=document.querySelector(`#board .n[data-n="${n}"]`);
+  const fly=document.createElement('div');fly.className='fly';fly.textContent=n;
+  fly.style.cssText=`left:${b.left}px;top:${b.top}px;width:${b.width}px;height:${b.height}px;font-size:${getComputedStyle(num).fontSize};text-align:center`;
+  document.body.appendChild(fly);$('dim').classList.remove('on');
+  el.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'}).finished.then(()=>{el.className='';el.getAnimations().forEach(a=>a.cancel())});
+  if(cell){
+    const c=cell.getBoundingClientRect(),dx=c.left+c.width/2-(b.left+b.width/2),dy=c.top+c.height/2-(b.top+b.height/2),sc=c.height/b.height*1.4;
+    suck();
+    await fly.animate([
+      {transform:'translate(0,0) scale(1) rotate(0)'},
+      {transform:`translate(${dx*.08}px,${dy*.08-30}px) scale(1.08) rotate(-25deg)`,offset:.25},
+      {transform:`translate(${dx}px,${dy}px) scale(${sc}) rotate(-360deg)`,opacity:.9}
+    ],{duration:1400,easing:'cubic-bezier(.55,0,.85,.4)',fill:'forwards'}).finished;
+    burst(40,c.left+c.width/2,c.top+c.height/2);
+  }
+  fly.remove();renderBoard(n);pop();bgmDuck(1);
+}
+async function draw(){
+  if(busy)return;audio();
+  const left=[];for(let n=1;n<=S.max;n++)if(!S.drawn.includes(n))left.push(n);
+  if(!left.length){$('res').innerHTML='<small>すべての番号が出ました！</small>';return}
+  busy=true;$('go').disabled=true;$('stage').classList.add('spinning');
+  $('res').innerHTML='<small>回転中…</small>';
+  const opened=S.log.filter(e=>e.t==='c'&&e.cell).length;
+  const chance=opened<24&&(forceChance||Math.random()*100<S.rate);forceChance=false;   // 24マス全部開いたらチャンスは出ない
+  const n=left[rnd(left.length)],s=two(n);
+  const a=s[0],b=s[1];
+  // 回転時間はランダム。十の位が先に止まり、一の位はさらに焦らしてから止まる
+  // 十の位：高速 3.5〜6秒 → 減速 → ゆっくり 0.6〜1.5秒 → 停止
+  const P0={Ta:rf(3.5,6),Tb1:1.6,vs:5,Tc:rf(.6,1.5),Dd:1.5,k:3};
+  const stop0=P0.Ta+P0.Tb1+P0.Tc+P0.Dd*P0.k/P0.vs;
+  // 一の位：十の位が止まる頃にゆっくりモードへ入り、2.8〜3.8秒カタカタ回ってから、じわっと止まる
+  const P1={Tb1:2.2,vs:3,Tc:rf(2.8,3.8),Dd:1.6,k:3};
+  P1.Ta=Math.max(2,stop0+rf(-.3,.8)-P1.Tb1);
+  let nud=null;                                               // ずらし演出：どちらかのリールを別の数字で止め、キャラが本当の数字へ押し込む
+  if(!chance&&Math.random()*100<S.nudge){
+    const which=rnd(2),real=s[which],mx=which===0?maxTens():9;
+    if(mx>0){let fake;do{fake=String(rnd(mx+1))}while(fake===real);nud={which,dir:Math.random()<.5?1:-1,fake}}
+  }
+  if(forceNudge&&!chance&&!nud){const mx=maxTens();nud={which:rnd(2),dir:1,fake:''};const real=s[nud.which],m2=nud.which===0?mx:9;do{nud.fake=String(rnd(m2+1))}while(nud.fake===real)}
+  forceNudge=false;
+  if(chance){                               // 回転中に「Nagaiチャンス!!」が割り込む
+    const ps=[R[0].spin(a,P0,null),R[1].spin(b,P1,null)];
+    await wait(rf(3000,6000));                 // 3〜6秒回ってから割り込む
+    const ci=cutIn('Nagaiチャンス!!','マスを開けるチャンスだ！',1900);
+    await wait(250);R.forEach(r=>r.cancel=true);
+    await Promise.all(ps);$('stage').classList.remove('spinning');$('res').innerHTML='<small>Nagaiチャンス！</small>';
+    await ci;await wait(300);return runChance();
+  }
+  await Promise.all([R[0].spin(a,P0,nud&&nud.which===0?nud:null),R[1].spin(b,P1,nud&&nud.which===1?nud:null)]);
+  $('stage').classList.remove('spinning');
+  if(nud){                                 // 2桁が光ってそろった…と思ったらキャラが登場
+    $('res').innerHTML=`<b>${+((nud.which===0?nud.fake:a)+(nud.which===1?nud.fake:b))}</b>`;
+    await wait(1000);
+    const r=R[nud.which];await r.pend();r.pend=null;
+  }
+  S.drawn.push(n);S.log.push({t:'n',n});save();
+  $('res').innerHTML=`<b>${letter(n)?letter(n)+' - ':''}${n}</b>${nud?'<span class="gag">ずらされた！？</span>':''}`;
+  await wait(1200);                       // 光った2桁をしばらく見せる
+  await bigShow(n);
+  busy=false;$('go').disabled=false;
+}
+
+/* ---------- confetti ---------- */
+const cv=$('fx'),cx=cv.getContext('2d');let P=[],raf=0;
+function burst(k,ox=innerWidth*.35,oy=innerHeight*.45){
+  cv.width=innerWidth;cv.height=innerHeight;
+  const cols=['#f4c542','#ffe58a','#ff3b5c','#fff','#3bf0ff'];
+  for(let i=0;i<k;i++){const a=Math.random()*Math.PI*2,sp=4+Math.random()*12;P.push({x:ox,y:oy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-6,r:4+Math.random()*6,c:cols[rnd(5)],life:90+rnd(60),rot:Math.random()*6})}
+  if(!raf)raf=requestAnimationFrame(anim);
+}
+function anim(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  P=P.filter(p=>p.life-->0);
+  for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.vx*=.99;p.rot+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=p.c;cx.globalAlpha=Math.min(1,p.life/30);cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore()}
+  raf=P.length?requestAnimationFrame(anim):0;
+}
+
+/* ---------- controls ---------- */
+function undo(){
+  if(busy||!S.log.length)return;
+  const L=S.log.pop();if(L.t==='n')S.drawn=S.drawn.filter(x=>x!==L.n);
+  save();renderBoard();
+  const P2=S.log[S.log.length-1];
+  if(P2&&P2.t==='n'){const s=two(P2.n);R[0].show(s[0]);R[1].show(s[1])}else{R[0].show('0');R[1].show('0')}
+  $('res').innerHTML='<small>1つ前に戻しました</small>';
+}
+function reset(){S.drawn=[];S.log=[];save();R[0].show('0');R[1].show('0');renderBoard();$('res').innerHTML='<small>新しいゲームを始めましょう</small>'}
+function toggleFs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+function toggleSnd(){muted=!muted;$('snd').textContent=muted?'🔇 消音':'🔊 音';if(muted)bgmStop();else bgmStart(true)}
+function toggleBgm(){audio();bgmOn=!bgmOn;$('bgmBtn').textContent=bgmOn?'♪ BGM':'♪ 停止中';if(bgmOn)bgmStart(bgmStarted);else bgmStop();
+  if(bgmOn&&!BG.loop)$('res').innerHTML='<small>⚙設定でBGMのファイルを選んでください</small>'}
+function openCfg(){$('maxSel').value=S.max;$('rateIn').value=S.rate;$('nudgeIn').value=S.nudge;$('bgmVol').value=S.bgmVol;$('cfgOv').classList.add('show')}
+$('go').onclick=draw;
+$('chClose').onclick=closeChance;
+$('undo').onclick=undo;$('snd').onclick=toggleSnd;$('fs').onclick=toggleFs;$('cfg').onclick=openCfg;
+$('cfgCancel').onclick=()=>$('cfgOv').classList.remove('show');
+$('resetBtn').onclick=()=>{$('cfgOv').classList.remove('show');$('cfmOv').classList.add('show')};
+$('cfmNo').onclick=()=>$('cfmOv').classList.remove('show');
+$('cfmYes').onclick=()=>{$('cfmOv').classList.remove('show');reset()};
+const saveCfg=()=>{S.bgmVol=+$('bgmVol').value;bgmVolSet();const m=+$('maxSel').value,r=Math.max(0,Math.min(100,+$('rateIn').value||0));S.rate=r;S.nudge=Math.max(0,Math.min(100,+$('nudgeIn').value||0));if(m!==S.max){S.max=m;reset()}save();renderBoard();$('cfgOv').classList.remove('show')};
+$('cfgSave').onclick=saveCfg;
+$('bgmBtn').onclick=toggleBgm;
+$('bgmVol').oninput=()=>{S.bgmVol=+$('bgmVol').value;bgmVolSet()};
+$('bgmFile').onchange=e=>{const f=e.target.files[0];if(!f)return;audio();bgmOn=true;$('bgmBtn').textContent='♪ BGM';useFile(f,f.name);idbPut({blob:f,name:f.name})};
+$('bgmReset').onclick=async()=>{await idbPut(null);bgmStop();bgmStarted=false;if(await loadDefault()){bgmInfo();bgmStart()}else{BG={intro:null,loop:null,name:''};bgmInfo()}};
+$('cfgForm').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveCfg()}});
+addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('input,select'))return;
+  const anyDlg=$('cfgOv').classList.contains('show')||$('cfmOv').classList.contains('show');
+  if(anyDlg){if(e.key==='Escape'){$('cfgOv').classList.remove('show');$('cfmOv').classList.remove('show')}return}
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();if($('chOv').classList.contains('show')){if($('chClose').style.visibility!=='hidden')closeChance()}else draw()}
+  else if(e.key==='f'||e.key==='F')toggleFs();
+  else if(e.key==='m'||e.key==='M')toggleSnd();
+  else if(e.key==='z'||e.key==='Z')undo();
+  else if((e.key==='n'||e.key==='N')&&e.shiftKey){forceNudge=true;$('res').innerHTML='<small>次はずらし演出確定</small>'}
+  else if((e.key==='c'||e.key==='C')&&e.shiftKey){forceChance=true;$('res').innerHTML='<small>次はチャンス確定</small>'}
+});
+
+/* ---------- init ---------- */
+const lastN=[...S.log].reverse().find(e=>e.t==='n');
+if(lastN){const s=two(lastN.n);R[0].show(s[0]);R[1].show(s[1])}else{R[0].show('0');R[1].show('0')}
+renderBoard();
+}
+</script>
+</body>
+</html>
