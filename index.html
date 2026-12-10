@@ -769,7 +769,21 @@ const WORDS=[
  {en:"Bingo is pure luck. In other words, it shows how you've been behaving lately.",ja:"ビンゴは運のゲーム。つまり、日頃の行いがバレるゲームです。"},
  {en:"Counting on my chance to save you? I'm not that reliable.",ja:"僕のチャンスに期待してる人、僕けっこう気まぐれだよ。"},
  {en:"“Just one more!” always takes the longest. Just like life.",ja:"「あと1個！」が一番長い。人生と同じだね。"},
- {en:"Mr. Date is based on a real person? No way. Couldn't be.",ja:"Mr. Dateにモデルがいるって？そんなまさか。"}
+ {en:"Mr. Date is based on a real person? No way. Couldn't be.",ja:"Mr. Dateにモデルがいるって？そんなまさか。"},
+ {en:"Checking your card every two seconds won't make the numbers come faster.",ja:"2秒おきにカードを見直しても、番号は早く出ないよ。"},
+ {en:"Pen ready but not a single square open? That pen is just decoration now.",ja:"ペンを構えてるのに1マスも開いてない人、そのペンはもう飾りだね。"},
+ {en:"They say losing at bingo builds character. You must have plenty by now.",ja:"ビンゴで負けると人間力が上がるらしい。そろそろ相当上がってるんじゃない？"},
+ {en:"Shouted “BINGO!” by mistake? Everyone will remember. Forever.",ja:"間違えて「ビンゴ！」って叫んだ人、みんな一生覚えてるからね。"},
+ {en:"Your neighbour's card looks luckier than yours? It always does.",ja:"隣の人のカードのほうが当たりそうに見える？それ、毎回そう見えるやつ。"},
+ {en:"Wishing harder doesn't change the reels. I've tried.",ja:"念じてもリールは変わらないよ。僕が試したから。"},
+ {en:"Already planning what to do with the prize? Bold move.",ja:"もう景品の使い道を考えてる人、強気だね。"},
+ {en:"Some of you have been one away for ages. Honestly, I respect it.",ja:"リーチのままずっと止まってる人、その粘り、尊敬します。"},
+ {en:"The FREE square is the only one that never lets you down.",ja:"裏切らないのはFREEマスだけ。"},
+ {en:"Don't look at me. I pick squares, not winners.",ja:"僕を見ないで。決められるのはマスだけ、勝ち負けは決められないから。"},
+ {en:"Holding your card tighter won't make it luckier. Just wrinklier.",ja:"カードを強く握っても運は上がらないよ。シワになるだけ。"},
+ {en:"To the organizer: not winning a prize is a time-honoured tradition.",ja:"幹事さん、景品が当たらないのはお約束です。"},
+ {en:"Tonight everyone is your rival. Even the professor. Especially the professor.",ja:"今夜は全員ライバル。先生も。いや、先生こそ。"},
+ {en:"No squares open yet? Save that luck for your research.",ja:"1マスも開いてない人、その運は研究にとっておこう。"}
 ];
 const AUTO_GAP=10;let deck=[],wdeck=[],autoT=null,chT=null,tw=null;
 const dlgOpen=()=>['cfgOv','cfmOv'].some(id=>$(id).classList.contains('show'));
@@ -790,7 +804,7 @@ function stopAuto(){clearInterval(autoT);autoT=null;$('tCd').textContent=''}
 function scheduleNext(){
   stopAuto();if(busy||inIntro)return;
   if(S.drawn.length>=S.max){talk({en:"That's every number! Thanks for playing NagaiLab BINGO!",ja:"全部の番号が出ました！遊んでくれてありがとう！"});return}
-  if(Math.random()<.4)talk(nextWords(),'date');else talk(nextFact());   // どちらか一方を表示
+  if(Math.random()<.5)talk(nextWords(),'date');else talk(nextFact());   // チップスとお言葉を同じ確率で表示
   if(!S.auto){$('tCd').textContent='Auto paused · 自動停止中';return}
   let k=AUTO_GAP;const u=()=>$('tCd').textContent=`Next spin in ${k} · あと${k}秒`;u();
   autoT=setInterval(()=>{if(dlgOpen())return;if(--k<=0){stopAuto();draw()}else u()},1000);
