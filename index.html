@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NagaiLab BINGO</title>
-<meta name="claude:search" content="A big-screen BINGO caller for paper cards. A two-digit slot machine picks each number, the reels slow down and creep to a stop, and called numbers fly into a board on the right. Runs on auto every 10 seconds while a mascot chip shares BINGO trivia, with surprise cut-ins, a nudge gag and a chance roulette. Casino look: green felt, gold marquee lights.">
+<meta name="claude:search" content="A big-screen BINGO caller for paper cards. A two-digit slot machine picks each number, the reels slow down and creep to a stop, and called numbers fly into a board on the right. Runs on auto every 20 seconds while a mascot chip shares BINGO trivia, with surprise cut-ins, a nudge gag and a chance roulette. Casino look: green felt, gold marquee lights.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&display=swap" rel="stylesheet">
@@ -700,9 +700,9 @@ const TUT=[
  {pic:()=>`<div class="reel"><b>4</b><b>2</b></div><div class="arw">➜</div>${mc(18)}`,
   en:['Spin for numbers','The slot picks a number. If it is on your paper card, mark it!'],
   ja:['スロットで番号を決めよう','スロットが番号を選びます。紙のカードに同じ番号があったら印をつけよう！']},
- {pic:()=>`<div class="chipS">${CHIP()}</div><div class="bb">CHIP'S TIPS · チップ君のチップス</div><div class="pill">Next spin in 10 · あと10秒</div>`,
-  en:['Auto spin every 10 seconds','A new number comes up every 10 seconds. In between, enjoy Chip\'s Tips (BINGO trivia) or Mr. Date\'s Words (a little spicy).'],
-  ja:['10秒ごとに自動で抽選','10秒ごとに次の番号が出ます。その間は「チップ君のチップス」（ビンゴの豆知識）か「Mr. Dateのお言葉」（ちょっと辛口）が流れるよ。']},
+ {pic:()=>`<div class="chipS">${CHIP()}</div><div class="bb">CHIP'S TIPS · チップ君のチップス</div><div class="pill">Next spin in 20 · あと20秒</div>`,
+  en:['Auto spin every 20 seconds','A new number comes up every 20 seconds. In between, enjoy Chip\'s Tips (BINGO trivia) or Mr. Date\'s Words (a little spicy).'],
+  ja:['20秒ごとに自動で抽選','20秒ごとに次の番号が出ます。その間は「チップ君のチップス」（ビンゴの豆知識）か「Mr. Dateのお言葉」（ちょっと辛口）が流れるよ。']},
  {pic:el=>{el.innerHTML=`<div class="chipS">${CHIP()}</div><div class="rn" id="tRn"></div>`;ransom(el.querySelector('#tRn'),'WAIT A SEC!!',100)},
   en:['Watch out for Chip!','Sometimes Chip barges in and nudges a reel. The number shown BIG at the end is the real one.'],
   ja:['チップ君に注意！','チップ君が割り込んで、数字をずらすことがあります。最後に大きく表示された番号が本当の番号です。']},
@@ -794,7 +794,7 @@ const WORDS=[
  {en:"Tonight everyone is your rival. Even the professor. Especially the professor.",ja:"今夜は全員ライバル。先生も。いや、先生こそ。"},
  {en:"No squares open yet? Save that luck for your research.",ja:"1マスも開いてない人、その運は研究にとっておこう。"}
 ];
-const AUTO_GAP=10;let deck=[],wdeck=[],autoT=null,chT=null,tw=null;
+const AUTO_GAP=20;let deck=[],wdeck=[],autoT=null,chT=null,tw=null;
 const dlgOpen=()=>['cfgOv','cfmOv'].some(id=>$(id).classList.contains('show'));
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 function nextWords(){if(!wdeck.length)wdeck=shuf(WORDS.map((_,i)=>i));return WORDS[wdeck.pop()]}
