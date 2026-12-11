@@ -266,17 +266,27 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
 .mbub:empty{display:none}
 .mbub::after{content:"";position:absolute;left:14px;bottom:-14px;border:8px solid transparent;border-top:14px solid #fff}
 .mname{position:absolute;left:50%;bottom:1vh;transform:translateX(-50%);padding:.3vh 1vw;border-radius:999px;background:#1fb26a;color:#fff;font-size:clamp(12px,1.9vh,22px);border:2px solid #fff;white-space:nowrap}
-.reach{width:min(92vw,1150px);display:flex;flex-direction:column;align-items:center;gap:2vh;text-align:center}
-.rrow{display:flex;align-items:center;gap:3vw;width:100%;justify-content:center}
-.rdate{position:relative;flex:none;width:34vh;height:41vh}
-.rdate svg{width:100%;height:100%;filter:drop-shadow(0 12px 16px rgba(0,0,0,.6));animation:bob 1.1s ease-in-out infinite alternate}
-.ov.show .rdate{animation:mrin .7s cubic-bezier(.2,1.4,.4,1) both}
-.rbub{position:relative;flex:1;max-width:620px;padding:2.4vh 2vw;border-radius:22px;background:#fffdf5;color:#2a1500;text-align:left;box-shadow:0 10px 24px rgba(0,0,0,.5)}
-.rbub::before{content:"";position:absolute;left:-22px;top:50%;transform:translateY(-50%);border:14px solid transparent;border-right:24px solid #fffdf5;border-left:0}
-.rbub b{display:block;font:800 clamp(20px,4vh,52px)/1.3 "M PLUS Rounded 1c",sans-serif;font-weight:800}
-.rbub small{display:block;margin-top:.8vh;font:800 clamp(18px,3.4vh,44px)/1.35 "M PLUS Rounded 1c",sans-serif;color:#8a2a10}
+.reach{width:min(96vw,1560px);display:flex;flex-direction:column;align-items:center;gap:2vh;text-align:center}
+.rstage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:2vw;width:100%}
+.rfig{position:relative;display:flex;flex-direction:column;align-items:center;gap:1vh}
+.rpic{width:30vh;height:36vh}.rpic svg{width:100%;height:100%;filter:drop-shadow(0 12px 16px rgba(0,0,0,.6));animation:bob 1.1s ease-in-out infinite alternate}
+.rchip .rpic{width:28vh;height:28vh;margin-top:8vh}
+.ov.show .rchip{animation:rinL .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes rinL{from{transform:translateX(-80%) rotate(-12deg);opacity:0}}
+.rdate{opacity:0;transform:translateX(90%) rotate(10deg)}
+.rdate.in{opacity:1;transform:none;transition:transform .7s cubic-bezier(.2,1.4,.4,1),opacity .3s}
+.cname{background:var(--red)!important}
+.rfig .mname{position:static;transform:none}
+.rbubs{display:flex;flex-direction:column;justify-content:center;gap:2.4vh;align-self:stretch;min-height:44vh}
+.rbub{position:relative;padding:2vh 1.8vw;border-radius:22px;background:#fffdf5;color:#2a1500;text-align:left;box-shadow:0 10px 24px rgba(0,0,0,.5);max-width:88%}
+.rbub:empty{display:none}
+.rbub.left{align-self:flex-start}.rbub.right{align-self:flex-end}
+.rbub.left::before{content:"";position:absolute;left:-22px;top:50%;transform:translateY(-50%);border:14px solid transparent;border-right:24px solid #fffdf5;border-left:0}
+.rbub.right::before{content:"";position:absolute;right:-22px;top:50%;transform:translateY(-50%);border:14px solid transparent;border-left:24px solid #ffe3ec;border-right:0}
+.rbub b{display:block;font:800 clamp(18px,3.4vh,44px)/1.3 "M PLUS Rounded 1c",sans-serif}
+.rbub small{display:block;margin-top:.6vh;font:800 clamp(16px,3vh,38px)/1.35 "M PLUS Rounded 1c",sans-serif;color:#8a2a10}
 .rbub.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
-.rbub.love{background:#ffe3ec}.rbub.love::before{border-right-color:#ffe3ec}
+.rbub.love{background:#ffe3ec}
 .rbar{width:min(80vw,900px);height:14px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
 .rbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#1fb26a,var(--gold));transform-origin:left}
 .rfoot{display:flex;align-items:center;gap:2vw;font:800 clamp(14px,2.2vh,26px) "M PLUS Rounded 1c",sans-serif;color:var(--dim)}
@@ -302,9 +312,13 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;b
   <div class="reach">
     <div class="ch-title">REACH CHECK!</div>
     <div class="ch-ja">リーチ確認タイム！</div>
-    <div class="rrow">
-      <div class="rdate"><svg viewBox="0 0 200 240"><use href="#mrDate" width="200" height="240"/></svg><div class="mname">Mr. Date · だてくん</div></div>
-      <div class="rbub" id="rBub"></div>
+    <div class="rstage">
+      <div class="rfig rchip"><div class="rpic" id="rChipPic"></div><div class="mname cname">Chip · チップ君</div></div>
+      <div class="rbubs">
+        <div class="rbub left" id="rBubC"></div>
+        <div class="rbub right love" id="rBubD"></div>
+      </div>
+      <div class="rfig rdate" id="rDate"><div class="rpic"><svg viewBox="0 0 200 240"><use href="#mrDate" width="200" height="240"/></svg></div><div class="mname">Mr. Date · だてくん</div></div>
     </div>
     <div class="rbar"><i id="rBar"></i></div>
     <div class="rfoot"><span id="rCd"></span><button class="tsec" id="rSkip">Skip · スキップ</button></div>
@@ -828,22 +842,25 @@ const AUTO_GAP=20,AFTER_GAP=10;let deck=[],wdeck=[],autoT=null,chT=null,tw=null;
 /* ---------- Mr. Date's reach check (once per game, around call 15–18) ---------- */
 const REACH_LEN=30;let reachSkip=null;
 function reachTarget(){if(!S.reachAt)S.reachAt=Math.round((15+rnd(4))*S.max/75);return S.reachAt}
-function rSay(en,ja,cls){const b=$('rBub');b.className='rbub';b.replaceChildren(...bi(en,ja).map((e,i)=>{const x=document.createElement(i?'small':'b');x.textContent=e.textContent;return x}));void b.offsetWidth;b.classList.add('pop');if(cls)b.classList.add(cls)}
+function rSay(id,en,ja){const b=$(id);b.classList.remove('pop');b.replaceChildren(...bi(en,ja).map((e,i)=>{const x=document.createElement(i?'small':'b');x.textContent=e.textContent;return x}));void b.offsetWidth;b.classList.add('pop')}
 async function reachEvent(){
-  await cutIn('REACH CHECK!!','MR. DATE HAS A QUESTION!',1600,'date');
+  $('rBubC').textContent='';$('rBubD').textContent='';$('rDate').classList.remove('in');$('rChipPic').innerHTML=CHIP();
+  await cutIn('REACH CHECK!!','HANDS UP IF YOU\'RE ONE AWAY!',1600,'chip');
   const ov=$('reachOv');ov.classList.add('show');fanfare();burst(120,innerWidth*.3,innerHeight*.5);
   // 前半15秒：リーチの人を聞く／後半15秒：オチ
-  // 5つのセリフを30秒に均等配分（6秒ずつ）
-  const lines=[[0,"Who's one away from BINGO? Raise your hand!",'リーチの人、手をあげて〜！'],
-               [6,'Come on, don\'t be shy. Hands up high!','恥ずかしがらないで！ 手は高く〜！'],
-               [12,'Ooh, quite a few of you… interesting.','おっ、けっこういるね〜。ふむふむ。'],
-               [18,'Everyone, take a good look at these people.','みなさん、この人たちの顔をよく見ておいてね。'],
-               [24,'From here you\'ll get FOUR reaches… and still no BINGO ♡','こっから4リーチするからBINGOしないよ♡','love']];
+  // チップ君が挙手を聞く → やさしい一言と同時に、だてくんが右から登場してオチ
+  const lines=[[0,'c',"Who's one away from BINGO? Raise your hand!",'リーチの人、手をあげて〜！'],
+               [6,'c','Come on, don\'t be shy. Hands up high!','恥ずかしがらないで！ 手は高く〜！'],
+               [12,'c','Ooh, quite a few of you!','おっ、けっこういるね〜！'],
+               [18,'c','You\'re so close! Everyone, let\'s cheer them on!','あと1個だよ！ みんなで応援しようね！'],
+               [18,'d','From here you\'ll get FOUR reaches… and still no BINGO ♩','こっから4リーチするからBINGOしないよ♩']];
   let li=0,t=0;const bar=$('rBar'),cd=$('rCd');
   await new Promise(done=>{
     reachSkip=done;
     const step=()=>{
-      while(li<lines.length&&t>=lines[li][0]){const L=lines[li++];rSay(L[1],L[2],L[3]);if(L[3]){ding();boing();sfx('cheer',.8);burst(160,innerWidth*.6,innerHeight*.45)}else rollTick()}
+      while(li<lines.length&&t>=lines[li][0]){const L=lines[li++];
+        if(L[1]==='d'){$('rDate').classList.add('in');setTimeout(()=>{rSay('rBubD',L[2],L[3]);ding();boing();sfx('cheer',.8);burst(160,innerWidth*.7,innerHeight*.5)},600)}
+        else{rSay('rBubC',L[2],L[3]);rollTick()}}
       bar.style.transform=`scaleX(${Math.max(0,1-t/REACH_LEN)})`;cd.textContent=`Back to the game in ${REACH_LEN-t} · あと${REACH_LEN-t}秒`;
       if(t>=REACH_LEN){done();return}
       if(!dlgOpen())t++;reachSkip.t=setTimeout(step,1000)};
